@@ -56,6 +56,7 @@ export default function SEO({
     },
     "address": {
       "@type": "PostalAddress",
+      "addressLocality": "Mumbai",
       "addressRegion": "Maharashtra",
       "addressCountry": "IN"
     },

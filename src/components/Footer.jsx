@@ -127,7 +127,7 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.9rem', color: '#8e8e8e' }}>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
                 <MapPin size={16} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '2px' }} />
-                <span>IIT Kharagpur Cluster, West Bengal / Maharashtra, India</span>
+                <span>Mumbai, Maharashtra, India</span>
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -136,8 +136,8 @@ export default function Footer() {
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                <Mail size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-                <a href="mailto:aryan@sunsutragroup.com" style={{ color: '#8e8e8e', textDecoration: 'none' }}>aryan@sunsutragroup.com</a>
+                <Mail size={16} style={{ color: 'var(--primary)' }} />
+                <span>contacts@sunsutragroup.com</span>
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
