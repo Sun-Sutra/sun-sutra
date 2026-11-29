@@ -43,7 +43,13 @@ export default function SEO({
       "url": "https://sunsutragroup.com/logo.png"
     },
     "image": "https://sunsutragroup.com/og-image.png",
-    "email": "contacts@sunsutragroup.com",
+    "email": "aryan@sunsutragroup.com",
+    "telephone": "+91-9236157211",
+    "founder": {
+      "@type": "Person",
+      "name": "Aryan Dhangar",
+      "email": "aryan@sunsutragroup.com"
+    },
     "areaServed": {
       "@type": "Country",
       "name": "India"

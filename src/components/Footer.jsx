@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Mail, ArrowRight } from 'lucide-react'
+import { MapPin, Mail, Phone, ArrowRight } from 'lucide-react'
 import navLogo from '../assets/shared/logo_rectangle.png'
 
 export default function Footer() {
@@ -130,14 +130,19 @@ export default function Footer() {
                 <span>IIT Kharagpur Cluster, West Bengal / Maharashtra, India</span>
               </div>
 
-              {/* <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                <Phone size={16} style={{ color: 'var(--primary)' }} />
-                <span>+91 99999 99999</span>
-              </div> */}
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <Phone size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                <a href="tel:+919236157211" style={{ color: '#8e8e8e', textDecoration: 'none' }}>+91 92361 57211</a>
+              </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                <Mail size={16} style={{ color: 'var(--primary)' }} />
-                <span>contacts@sunsutragroup.com</span>
+                <Mail size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                <a href="mailto:aryan@sunsutragroup.com" style={{ color: '#8e8e8e', textDecoration: 'none' }}>aryan@sunsutragroup.com</a>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <Mail size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                <a href="mailto:contacts@sunsutragroup.com" style={{ color: '#8e8e8e', textDecoration: 'none' }}>contacts@sunsutragroup.com</a>
               </div>
             </div>
           </div>
