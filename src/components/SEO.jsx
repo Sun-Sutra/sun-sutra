@@ -31,14 +31,28 @@ export default function SEO({
   const metaKeywords = keywords || DEFAULT_KEYWORDS;
   const canonicalUrl = url ? `https://sunsutragroup.com${url}` : 'https://sunsutragroup.com/';
 
-  const schemaOrg = {
+  const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://sunsutragroup.com/#organization",
     "name": "Sun Sutra",
-    "url": "https://sunsutragroup.com",
-    "logo": "https://sunsutragroup.com/og-image.png",
+    "alternateName": ["Sun Sutra Group", "Sun Sutra Energy"],
+    "url": "https://sunsutragroup.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sunsutragroup.com/logo.png"
+    },
+    "image": "https://sunsutragroup.com/og-image.png",
     "email": "contacts@sunsutragroup.com",
-    "areaServed": "IN",
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
     "description": "Renewable energy company in India providing industrial solar energy, group captive solar power, open access renewable energy, and clean energy solutions for MSMEs and industries.",
     "knowsAbout": [
       "Renewable energy solutions India",
@@ -48,6 +62,18 @@ export default function SEO({
       "Renewable energy for MSMEs",
       "Clean energy solutions"
     ]
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://sunsutragroup.com/#website",
+    "name": "Sun Sutra",
+    "alternateName": "Sun Sutra Group",
+    "url": "https://sunsutragroup.com/",
+    "publisher": {
+      "@id": "https://sunsutragroup.com/#organization"
+    }
   };
 
   return (
@@ -77,7 +103,10 @@ export default function SEO({
 
       {/* Structured Data */}
       <script type="application/ld+json">
-        {JSON.stringify(schemaOrg)}
+        {JSON.stringify(organizationSchema)}
+      </script>
+      <script type="application/ld+json">
+        {JSON.stringify(websiteSchema)}
       </script>
     </Helmet>
   );
