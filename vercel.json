@@ -10,6 +10,13 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/renewable-energy-solutions", "destination": "/", "permanent": true },
+    { "source": "/industrial-solar-energy", "destination": "/", "permanent": true },
+    { "source": "/group-captive-solar", "destination": "/", "permanent": true },
+    { "source": "/open-access-renewable-energy", "destination": "/", "permanent": true },
+    { "source": "/renewable-energy-for-msmes", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|@vite/|@react-refresh|node_modules/|.*\\..*).*)",

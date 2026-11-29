@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import './index.css'
@@ -58,24 +58,40 @@ function ScrollToTop() {
   return null
 }
 
+const REDIRECT_TO_HOME_PATHS = [
+  '/renewable-energy-solutions',
+  '/industrial-solar-energy',
+  '/group-captive-solar',
+  '/open-access-renewable-energy',
+  '/renewable-energy-for-msmes',
+]
+
 function PageSEO() {
   const { pathname } = useLocation();
   const getSEO = (path) => {
     switch (path) {
-      case '/': return { title: 'Home', description: 'Smart Solar Savings Calculator. Get an instant estimate for your solar panel installation.', url: '/' };
-      case '/about': return { title: 'About Us', description: 'Learn more about Sun Sutra and our mission to provide clean, renewable energy.', url: '/about' };
-      case '/solutions': return { title: 'Our Solutions', description: 'Explore our residential and commercial solar solutions.', url: '/solutions' };
+      case '/':
+        return {
+          title: 'Renewable Energy Solutions India',
+          description:
+            'Sun Sutra is a leading renewable energy company in India offering clean energy solutions, industrial solar energy, group captive solar power, and open access solar for MSMEs.',
+          keywords:
+            'Renewable energy solutions India, Renewable energy company, clean energy solutions, Renewable energy solutions, Renewable power solutions India, Industrial solar energy, Solar power for industries, Group captive solar power, Group captive renewable energy, Open access renewable energy, Open access solar power, Renewable energy for MSMEs, Reduce industrial electricity costs',
+          url: '/',
+        };
+      case '/about': return { title: 'About Us', description: 'Learn more about Sun Sutra and our mission to provide clean, renewable energy solutions in India.', url: '/about' };
+      case '/solutions': return { title: 'Renewable & Industrial Solar Solutions', description: 'Explore our industrial solar energy, group captive solar power, and open access renewable energy solutions.', url: '/solutions' };
       case '/contact': return { title: 'Contact Us', description: 'Get in touch with the Sun Sutra team for inquiries and support.', url: '/contact' };
-      case '/analysis': return { title: 'Solar Analysis', description: 'Detailed analysis and instant savings estimator.', url: '/analysis' };
-      case '/admin': return { title: 'Admin Dashboard', description: 'Sun Sutra Administration', url: '/admin' };
-      case '/login': return { title: 'Login', description: 'Login to your Sun Sutra account.', url: '/login' };
-      case '/signup': return { title: 'Sign Up', description: 'Create a new Sun Sutra account.', url: '/signup' };
-      case '/profile': return { title: 'Profile', description: 'Manage your Sun Sutra profile.', url: '/profile' };
+      case '/analysis': return { title: 'Solar Cost Analysis', description: 'Detailed solar savings analysis and instant electricity cost reduction estimator for industries and MSMEs.', url: '/analysis' };
+      case '/admin': return { title: 'Admin Dashboard', description: 'Sun Sutra Administration', url: '/admin', noindex: true };
+      case '/login': return { title: 'Login', description: 'Login to your Sun Sutra account.', url: '/login', noindex: true };
+      case '/signup': return { title: 'Sign Up', description: 'Create a new Sun Sutra account.', url: '/signup', noindex: true };
+      case '/profile': return { title: 'Profile', description: 'Manage your Sun Sutra profile.', url: '/profile', noindex: true };
       case '/privacy': return { title: 'Privacy Policy', description: 'Privacy Policy of Sun Sutra.', url: '/privacy' };
       case '/terms': return { title: 'Terms of Service', description: 'Terms of Service for Sun Sutra.', url: '/terms' };
       case '/cookies': return { title: 'Cookie Policy', description: 'Cookie Policy for Sun Sutra.', url: '/cookies' };
       case '/refund': return { title: 'Refund Policy', description: 'Refund Policy for Sun Sutra.', url: '/refund' };
-      default: return { title: 'Page Not Found', description: '404 - Page not found.', url: path };
+      default: return { title: 'Page Not Found', description: '404 - Page not found.', url: path, noindex: true };
     }
   }
   
@@ -136,6 +152,9 @@ export default function App() {
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
+              {REDIRECT_TO_HOME_PATHS.map((path) => (
+                <Route key={path} path={path} element={<Navigate to="/" replace />} />
+              ))}
               <Route path="/about" element={<AboutPage />} />
               <Route path="/solutions" element={<SolutionPage />} />
               <Route path="/contact" element={<ContactPage />} />
