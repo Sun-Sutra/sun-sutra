@@ -57,12 +57,12 @@ export default function Footer() {
             <p style={{ fontSize: '0.9rem', lineHeight: '1.6', margin: 0, color: '#8e8e8e' }}>
               Empowering I&C industrial and commercial consumers across Maharashtra with seamless open-access renewable energy solutions.
             </p>
-            {/* Email Icon */}
+            {/* Social & Email Icons */}
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
               <a
-                href="mailto:contacts@sunsutragroup.com"
-                aria-label="Email Sun Sutra at contacts@sunsutragroup.com"
-                title="contacts@sunsutragroup.com"
+                href="mailto:aryan@sunsutragroup.com"
+                aria-label="Email Sun Sutra at aryan@sunsutragroup.com"
+                title="aryan@sunsutragroup.com"
                 style={{
                   width: '36px',
                   height: '36px',
@@ -88,6 +88,40 @@ export default function Footer() {
                 }}
               >
                 <Mail size={16} />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/sun-sutra/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sun Sutra on LinkedIn"
+                title="Sun Sutra on LinkedIn"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  background: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#a3a3a3',
+                  transition: 'all 0.3s ease',
+                  textDecoration: 'none'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.color = '#fff';
+                  e.currentTarget.style.background = 'var(--primary)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.color = '#a3a3a3';
+                  e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
               </a>
             </div>
           </div>

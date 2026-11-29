@@ -45,6 +45,9 @@ export default function SEO({
     "image": "https://sunsutragroup.com/og-image.png",
     "email": "aryan@sunsutragroup.com",
     "telephone": "+91-9236157211",
+    "sameAs": [
+      "https://www.linkedin.com/company/sun-sutra/"
+    ],
     "founder": {
       "@type": "Person",
       "name": "Aryan Dhangar",
