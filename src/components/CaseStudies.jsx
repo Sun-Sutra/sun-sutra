@@ -64,7 +64,7 @@ export default function CaseStudies() {
               border: '1px solid var(--border)'
             }} className="case-card">
               <div style={{ height: 200, width: '100%', overflow: 'hidden' }}>
-                <img src={study.image} alt={study.industry} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} className="case-img" />
+                <img src={study.image} alt={`${study.industry} industrial solar energy case study in India`} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s ease' }} className="case-img" />
               </div>
               <div style={{ padding: '2rem' }}>
                 <div style={{ fontSize: 12, color: 'var(--primary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>

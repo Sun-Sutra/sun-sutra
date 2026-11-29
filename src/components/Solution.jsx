@@ -2,9 +2,9 @@ import { useFadeIn, SectionLabel, SectionHeading, SectionBody, sectionPad, conta
 import ElectronFlow from './ElectronFlow'
 import { Wind, Combine, Factory, Check } from 'lucide-react'
 
-import generatorBg from "../assets/solutions/generators.jpg"
+import generatorBg from "../assets/solutions/renewable-power-solutions-india-generators.jpg"
 import voltaraBg from "../assets/solutions/agreement.jpg"
-import msmeBg from "../assets/solutions/industries.jpg"
+import msmeBg from "../assets/solutions/solar-power-for-industries-msmes.jpg"
 
 const solPoints = [
   'I&C demand aggregation across industrial clusters',

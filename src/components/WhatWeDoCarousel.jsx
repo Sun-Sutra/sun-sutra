@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useFadeIn, SectionLabel, SectionHeading, SectionBody, sectionPad, container } from './utils'
 
-import openAccessImg from '../assets/solutions/open_access.jpg'
-import industriesImg from '../assets/solutions/industries.jpg'
-import businessModelImg from '../assets/about/business_model.jpeg'
+import openAccessImg from '../assets/solutions/open-access-renewable-energy-solar-power.jpg'
+import industriesImg from '../assets/solutions/solar-power-for-industries-msmes.jpg'
+import businessModelImg from '../assets/about/renewable-energy-solutions-business-model.jpeg'
 
 const features = [
   {
@@ -250,7 +250,7 @@ export default function WhatWeDoCarousel() {
                       >
                         <img 
                           src={f.image} 
-                          alt={f.title} 
+                          alt={`${f.title} - industrial solar and open access renewable energy`} 
                           loading="lazy" 
                           style={{
                             width: '100%',

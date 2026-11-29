@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Sun, Wind, Layers, Zap, Leaf, Award, Calculator, ShieldCheck, Edit3, Sliders, RotateCcw, Check, Sparkles } from 'lucide-react'
-import heroImg from '../assets/shared/hero.jpg'
+import heroImg from '../assets/shared/industrial-solar-renewable-energy-india-hero.jpg'
 import WhatWeDoCarousel from '../components/WhatWeDoCarousel'
 import SolutionsPortfolio from '../components/SolutionsPortfolio'
 import WhyNow from '../components/WhyNow'
+import FAQ from '../components/FAQ'
 import Ticker from '../components/Ticker'
 import ProjectionChart from '../components/ProjectionChart'
 import { useFadeIn, useParallax, SectionLabel, SectionHeading, SectionBody, sectionPad, container } from '../components/utils'
@@ -141,7 +142,7 @@ export default function Home() {
           <img 
             ref={parallaxRef}
             src={heroImg} 
-            alt="Sun Sutra Hero" 
+            alt="Sun Sutra renewable energy solutions and industrial solar power in India"  
             style={{
               width: '100%',
               height: '130%',
@@ -180,7 +181,7 @@ export default function Home() {
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1.5rem', fontWeight: 800, marginBottom: '2rem', color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <Calculator size={22} color="var(--primary)" /> Adjust Monthly Electricity Bill
+                  Adjust Monthly Electricity Bill
                 </h3>
 
                 {/* Monthly Electricity Bill Section */}
@@ -190,23 +191,11 @@ export default function Home() {
                       <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--foreground)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block' }}>
                         Monthly Facility Electricity Bill
                       </span>
-                      {isCustomBill ? (
-                        <span style={{ fontSize: '0.78rem', color: '#10b981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 3 }}>
-                          <Zap size={13} /> High Industrial Load Tier (&gt; ₹10L)
-                        </span>
-                      ) : (
-                        <span style={{ fontSize: '0.78rem', color: 'var(--muted-foreground)', fontWeight: 500, display: 'block', marginTop: 3 }}>
-                          Slide or switch to custom for &gt; ₹10L
-                        </span>
-                      )}
                     </div>
                     <div style={{ textAlign: 'right' }}>
                       <strong style={{ color: 'var(--foreground)', fontSize: '1.6rem', fontFamily: 'var(--ff-display)', display: 'block', lineHeight: 1.1 }}>
                         {formatCurrency(bill)}
                       </strong>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--foreground)', fontWeight: 600 }}>
-                        {formatIndianWords(bill)} / month
-                      </span>
                     </div>
                   </div>
 
@@ -241,7 +230,7 @@ export default function Home() {
                         transition: 'all 0.2s ease'
                       }}
                     >
-                      <Sliders size={14} /> Slider (₹50k – ₹10L)
+                      Slider (₹50k – ₹10L)
                     </button>
                     <button
                       type="button"
@@ -263,7 +252,7 @@ export default function Home() {
                         transition: 'all 0.2s ease'
                       }}
                     >
-                      <Edit3 size={14} /> Custom (&gt; ₹10L)
+                      Custom (&gt; ₹10L)
                     </button>
                   </div>
 
@@ -313,7 +302,7 @@ export default function Home() {
                             e.currentTarget.style.background = 'var(--muted)';
                           }}
                         >
-                          ₹10L+ <Edit3 size={11} />
+                          ₹10L+
                         </button>
                       </div>
 
@@ -353,7 +342,7 @@ export default function Home() {
                           onMouseEnter={e => e.currentTarget.style.opacity = '0.9'}
                           onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                         >
-                          Type Custom Bill &gt; ₹10L <ArrowRight size={12} />
+                          Type Custom Bill &gt; ₹10L 
                         </button>
                       </div>
                     </div>
@@ -409,21 +398,6 @@ export default function Home() {
                         />
                       </div>
 
-                      {/* Live calculation info */}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', fontSize: '0.8rem', flexWrap: 'wrap', gap: 4 }}>
-                        <span style={{ color: Number(customBillInput) < 1000000 ? '#eab308' : '#10b981', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-                          {Number(customBillInput) < 1000000 ? (
-                            '💡 Note: For bills under ₹10L, slider mode is also available.'
-                          ) : (
-                            <>
-                              <Check size={14} /> Configured: {formatCurrency(bill)} ({formatIndianWords(bill)}/mo)
-                            </>
-                          )}
-                        </span>
-                        <span style={{ color: 'var(--muted-foreground)', fontSize: '0.75rem', fontWeight: 600 }}>
-                          ≈ {Math.round(units).toLocaleString('en-IN')} kWh/month
-                        </span>
-                      </div>
 
                       {/* Quick High-Load Presets */}
                       <div style={{ marginTop: '1.1rem', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
@@ -469,27 +443,6 @@ export default function Home() {
                             </button>
                           ))}
                         </div>
-                      </div>
-
-                      <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end' }}>
-                        <button
-                          type="button"
-                          onClick={handleSwitchToSlider}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            color: 'var(--muted-foreground)',
-                            fontSize: '0.8rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 4,
-                            padding: '4px 8px'
-                          }}
-                        >
-                          <RotateCcw size={12} /> Switch back to Slider (₹50k – ₹10L)
-                        </button>
                       </div>
                     </div>
                   )}
@@ -566,6 +519,9 @@ export default function Home() {
 
       {/* Why Now Section */}
       <WhyNow />
+
+      {/* FAQ Section */}
+      <FAQ />
 
       <style>{`
         .custom-slider::-webkit-slider-thumb {

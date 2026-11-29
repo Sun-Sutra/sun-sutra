@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ArrowLeftRight, Sparkles, Check, X } from 'lucide-react';
 import { sectionPad, container } from './utils';
-import heroImg from '../assets/shared/hero.jpg';
+import heroImg from '../assets/shared/industrial-solar-renewable-energy-india-hero.jpg';
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;

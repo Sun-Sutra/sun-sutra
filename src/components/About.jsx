@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useFadeIn, SectionHeading, SectionBody, sectionPad, container, organicCardStyle } from './utils'
 import maharashtraClustersImg from '../assets/about/maharashtra_clusters.png'
-import groupCaptiveImg from '../assets/about/group_captive.jpeg'
+import groupCaptiveImg from '../assets/about/group-captive-solar-power-india.jpeg'
 import regulatoryOnboardingImg from '../assets/about/regulatory_onboarding.jpeg'
-import businessModelImg from '../assets/about/business_model.jpeg'
-import savingImg from '../assets/about/saving.jpg'
+import businessModelImg from '../assets/about/renewable-energy-solutions-business-model.jpeg'
+import savingImg from '../assets/about/reduce-industrial-electricity-costs-solar.jpg'
 
 export default function About() {
   const ref = useFadeIn()
@@ -86,7 +86,7 @@ export default function About() {
                     transform: idx === activeImgIdx ? 'scale(1.05)' : 'scale(1)',
                     zIndex: idx === activeImgIdx ? 1 : 0
                   }}>
-                    <img src={img} alt={getCaption(idx)} style={{
+                    <img src={img} alt={`${getCaption(idx)} - Sun Sutra renewable energy solutions India`} style={{
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',

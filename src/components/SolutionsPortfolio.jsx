@@ -1,11 +1,11 @@
 import { Leaf, Sun, Coins, Share2, Layers } from 'lucide-react'
 import { SectionLabel, SectionHeading, SectionBody, sectionPad, container, organicCardStyle } from './utils'
 
-import groupCaptiveImg from '../assets/about/group_captive.jpeg'
-import businessModelImg from '../assets/about/business_model.jpeg'
-import openAccessImg from '../assets/solutions/open_access.jpg'
-import sustainabilityImg from '../assets/solutions/sustainability.jpg'
-import generatorsImg from '../assets/solutions/generators.jpg'
+import groupCaptiveImg from '../assets/about/group-captive-solar-power-india.jpeg'
+import businessModelImg from '../assets/about/renewable-energy-solutions-business-model.jpeg'
+import openAccessImg from '../assets/solutions/open-access-renewable-energy-solar-power.jpg'
+import sustainabilityImg from '../assets/solutions/clean-energy-solutions-sustainability.jpg'
+import generatorsImg from '../assets/solutions/renewable-power-solutions-india-generators.jpg'
 
 const flowItems = [
   { 
@@ -81,7 +81,7 @@ export default function SolutionsPortfolio() {
               position: 'relative'
             }}>
               {/* Full Card Image */}
-              <img src={item.image} alt={item.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={item.image} alt={`${item.title} - ${item.tag} renewable energy solution for industries in India`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               
               {/* Default Dark bottom gradient for text readability */}
               <div className="portfolio-dark-gradient" style={{

@@ -79,9 +79,9 @@ function PageSEO() {
             'Renewable energy solutions India, Renewable energy company, clean energy solutions, Renewable energy solutions, Renewable power solutions India, Industrial solar energy, Solar power for industries, Group captive solar power, Group captive renewable energy, Open access renewable energy, Open access solar power, Renewable energy for MSMEs, Reduce industrial electricity costs',
           url: '/',
         };
-      case '/about': return { title: 'About Us', description: 'Learn more about Sun Sutra and our mission to provide clean, renewable energy solutions in India.', url: '/about' };
-      case '/solutions': return { title: 'Renewable & Industrial Solar Solutions', description: 'Explore our industrial solar energy, group captive solar power, and open access renewable energy solutions.', url: '/solutions' };
-      case '/contact': return { title: 'Contact Us', description: 'Get in touch with the Sun Sutra team for inquiries and support.', url: '/contact' };
+      case '/about': return { title: 'About Us', description: 'Sun Sutra is a renewable energy company in India delivering clean energy solutions, group captive solar power, and open access renewable energy for industries and MSMEs.', url: '/about' };
+      case '/solutions': return { title: 'Renewable & Industrial Solar Solutions', description: 'Explore industrial solar energy, group captive solar power, and open access solar power solutions designed to reduce industrial electricity costs in India.', url: '/solutions' };
+      case '/contact': return { title: 'Contact Us', description: 'Partner with Sun Sutra for renewable energy solutions in India, industrial solar power, and custom open access procurement to reduce electricity costs.', url: '/contact' };
       case '/analysis': return { title: 'Solar Cost Analysis', description: 'Detailed solar savings analysis and instant electricity cost reduction estimator for industries and MSMEs.', url: '/analysis' };
       case '/admin': return { title: 'Admin Dashboard', description: 'Sun Sutra Administration', url: '/admin', noindex: true };
       case '/login': return { title: 'Login', description: 'Login to your Sun Sutra account.', url: '/login', noindex: true };

@@ -8,10 +8,10 @@ import {
   organicCardStyle
 } from './utils'
 
-import industrialTariffs from '../assets/solutions/industrial_tariffs.jpg'
+import industrialTariffs from '../assets/solutions/industrial-solar-energy-tariffs-india.jpg'
 import fallingCosts from '../assets/solutions/falling_costs.jpg'
-import openAccess from '../assets/solutions/open_access.jpg'
-import sustainability from '../assets/solutions/sustainability.jpg'
+import openAccess from '../assets/solutions/open-access-renewable-energy-solar-power.jpg'
+import sustainability from '../assets/solutions/clean-energy-solutions-sustainability.jpg'
 import expandingEcosystem from '../assets/solutions/expanding_ecosystem.jpg'
 import policyTailwinds from '../assets/solutions/policy_tailwinds.jpg'
 
@@ -157,7 +157,7 @@ export default function WhyNow() {
                 >
                   <img
                     src={card.image}
-                    alt={card.title}
+                    alt={`${card.title} - renewable energy solutions in India`}
                     loading="lazy"
                     className="why-image"
                     style={{

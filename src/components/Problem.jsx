@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import { X, ArrowRight, BookOpen, Clock, Sparkles, TrendingUp, CheckCircle2, FileText, ArrowUpRight } from 'lucide-react'
 import { useFadeIn, useParallax, SectionLabel, SectionHeading, SectionBody, sectionPad, container } from './utils'
 
-import industrialTariffs from '../assets/solutions/industrial_tariffs.jpg'
+import industrialTariffs from '../assets/solutions/industrial-solar-energy-tariffs-india.jpg'
 import fragmentedDemand from '../assets/solutions/fragmented_demand.jpg'
 import regulatoryBarriers from '../assets/solutions/regulatory_barriers.jpg'
-import limitedAccess from '../assets/solutions/limited_access.jpg'
+import limitedAccess from '../assets/solutions/renewable-energy-for-msmes-access.jpg'
 import procurementComplexity from '../assets/solutions/procurement_complexity.jpg'
 import noSupport from '../assets/solutions/no_support.jpg'
 
@@ -53,7 +53,7 @@ const problemArticles = {
   '01': {
     tag: 'Industrial Economics',
     readTime: '4 min read',
-    title: 'The High Tariff Burden: How Power Costs Erode Indian Manufacturing Competitiveness',
+    title: 'Reduce Industrial Electricity Costs: How Grid Tariffs Erode Indian Manufacturing Margins',
     subtitle: 'Why commercial and industrial retail grid tariffs of ₹9–₹17/kWh are forcing I&C consumers to reconsider their power procurement strategy.',
     stats: [
       { label: 'Avg Industrial Tariff', value: '₹10.5–15/kWh' },
@@ -76,7 +76,7 @@ const problemArticles = {
   '02': {
     tag: 'Procurement & Engineering',
     readTime: '5 min read',
-    title: 'Demystifying Complex Energy Procurement for Manufacturing Plant Heads',
+    title: 'Industrial Solar Energy Procurement: A Guide for Manufacturing Plant Heads',
     subtitle: 'From contract demand calculations to TOD slot optimization, navigating renewable energy contracts without operational disruption.',
     stats: [
       { label: 'Typical Timeline', value: '45–60 Days' },
@@ -99,7 +99,7 @@ const problemArticles = {
   '03': {
     tag: 'Demand Aggregation',
     readTime: '4 min read',
-    title: 'The Power of Aggregation: Overcoming Fragmented I&C Industrial Demand',
+    title: 'Renewable Power Solutions India: Overcoming Fragmented I&C Demand via Aggregation',
     subtitle: 'Why individual factory units get overlooked by major solar/wind developers, and how load pooling unlocks tier-1 pricing.',
     stats: [
       { label: 'Min Developer Scale', value: '10 MW+' },
@@ -122,7 +122,7 @@ const problemArticles = {
   '04': {
     tag: 'Market Accessibility',
     readTime: '4 min read',
-    title: 'Breaking the Open Access Monopoly: Clean Power for Every Industrial Consumer',
+    title: 'Open Access Renewable Energy & Solar Power: Breaking the Monopoly for MSMEs',
     subtitle: 'Understanding Green Energy Open Access Rules (GEOAR) and how I&C industrials can leverage the 100 kW threshold.',
     stats: [
       { label: 'Old Threshold', value: '1,000 kW (1 MW)' },
@@ -145,7 +145,7 @@ const problemArticles = {
   '05': {
     tag: 'Compliance & Regulation',
     readTime: '5 min read',
-    title: 'Navigating MERC Regulations, Open Access Petitions, and Surcharges',
+    title: 'Group Captive Solar Power & MERC Regulations: Navigating Open Access Surcharges',
     subtitle: 'How regulatory compliance and accurate energy banking scheduling protect industrial consumers from surprise penalty charges.',
     stats: [
       { label: 'MERC Regulations', value: 'Multi-Tiered' },
@@ -168,7 +168,7 @@ const problemArticles = {
   '06': {
     tag: 'Lifecycle Operations',
     readTime: '4 min read',
-    title: 'Beyond the Signature: The Vital Need for Continuous Energy Lifecycle Management',
+    title: 'Clean Energy Solutions Lifecycle: Why Monthly Bill Audits Guarantee Solar Savings',
     subtitle: 'Why signing a PPA is only the first step, and how monthly bill validation ensures projected savings actually hit your bank account.',
     stats: [
       { label: 'Contract Tenure', value: '10–15 Years' },

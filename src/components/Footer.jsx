@@ -4,9 +4,10 @@ import navLogo from '../assets/shared/logo_rectangle.png'
 
 export default function Footer() {
   const links = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About Us' },
-    { to: '/solutions', label: 'Solutions' },
+    { to: '/', label: 'Renewable Energy Solutions India' },
+    { to: '/solutions', label: 'Industrial & Group Captive Solar' },
+    { to: '/analysis', label: 'Solar Cost Analysis for MSMEs' },
+    { to: '/about', label: 'About Our Clean Energy Company' },
     { to: '/contact', label: 'Partner With Us' },
   ]
 
@@ -45,7 +46,7 @@ export default function Footer() {
             <Link to="/" style={{ display: 'inline-flex', textDecoration: 'none' }}>
               <img
                 src={navLogo}
-                alt="Sun Sutra"
+                alt="Sun Sutra - Clean Energy Solutions India"
                 style={{
                   height: '42px',
                   filter: 'brightness(0) invert(1)', // make logo white on dark bg

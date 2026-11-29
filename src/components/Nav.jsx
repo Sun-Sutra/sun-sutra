@@ -57,7 +57,7 @@ export default function Nav() {
       {/* Logo Container (Left) */}
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <NavLink to="/" style={{ display: 'flex', alignItems: 'center' }} onClick={() => setIsOpen(false)}>
-          <img src={sunsutraLogo} alt="Sun Sutra" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
+          <img src={sunsutraLogo} alt="Sun Sutra - Renewable Energy Company India" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
         </NavLink>
       </div>
 
