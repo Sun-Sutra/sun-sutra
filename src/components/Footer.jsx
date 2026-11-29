@@ -200,11 +200,6 @@ export default function Footer() {
               </div>
 
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                <Mail size={16} style={{ color: 'var(--primary)' }} />
-                <span>contacts@sunsutragroup.com</span>
-              </div>
-
-              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 <Mail size={16} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                 <a href="mailto:contacts@sunsutragroup.com" style={{ color: '#8e8e8e', textDecoration: 'none' }}>contacts@sunsutragroup.com</a>
               </div>
