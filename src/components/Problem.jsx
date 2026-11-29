@@ -52,69 +52,72 @@ const problems = [
 const problemArticles = {
   '01': {
     tag: 'Industrial Economics',
-    readTime: '4 min read',
+    readTime: '6 min read',
     title: 'Reduce Industrial Electricity Costs: How Grid Tariffs Erode Indian Manufacturing Margins',
-    subtitle: 'Why commercial and industrial retail grid tariffs of ₹9–₹17/kWh are forcing I&C consumers to reconsider their power procurement strategy.',
+    subtitle: 'Why commercial and industrial retail grid tariffs of ₹9–₹17/kWh are driving factories and MSMEs toward industrial solar energy and open-access renewable power.',
     stats: [
       { label: 'Avg Industrial Tariff', value: '₹10.5–15/kWh' },
       { label: 'PPA Alternative', value: '₹6.50/kWh' },
       { label: 'Achievable Net Savings', value: 'Up to 35%' }
     ],
     paragraphs: [
-      'In states like Maharashtra, Gujarat, and Tamil Nadu, industrial electricity tariffs continue to rank among the highest globally. Commercial and industrial (I&C) consumers face high cross-subsidy surcharges embedded in retail grid billing to offset subsidized residential and agricultural consumption.',
-      'For manufacturing plants operating in injection molding, auto-ancillaries, metal fabrication, and textile spinning, electricity accounts for 20% to 40% of total direct manufacturing overhead. When utility power tariffs escalate by 4% to 8% annually, it severely compresses operating margins and inhibits capital reinvestment.',
-      'Utility-scale solar and wind projects generate power at ₹3.20–₹4.50 per unit. Even after accounting for open-access transmission losses, wheeling charges, and state duties, delivered renewable energy costs approximately ₹6.50–₹7.50 per unit. Transitioning to open access delivers immediate, durable bottom-line relief.'
+      'In states like Maharashtra, Gujarat, and Tamil Nadu, industrial electricity tariffs continue to rank among the highest globally. Commercial and industrial (I&C) consumers—and especially growing MSMEs—face steep cross-subsidy surcharges embedded in retail grid billing to offset subsidized residential and agricultural consumption.',
+      'For manufacturing plants operating in injection molding, auto-ancillaries, metal fabrication, cold storage, and textile spinning, electricity accounts for 20% to 40% of total direct manufacturing overhead. When utility power tariffs escalate by 4% to 8% annually, it severely compresses operating margins and limits capital reinvestment.',
+      'Utility-scale industrial solar energy and hybrid wind-solar projects generate clean power at ₹3.20–₹4.50 per unit. Even after accounting for open-access transmission losses, wheeling charges, and state duties, delivered open access solar power costs approximately ₹6.50–₹7.50 per unit. Adopting group captive solar power or third-party open access delivers immediate, durable bottom-line relief.',
+      'Unlike rooftop-only setups that are constrained by factory shed area, off-site renewable energy solutions in India allow high-consumption plants to offset 60% to 80% of their daytime and banked power demand with zero upfront capital expenditure.'
     ],
     keyPoints: [
-      'Industrial units pay up to 3x higher tariffs than agricultural and domestic consumers.',
-      'Annual DISCOM tariff revision petitions continually drive power inflation.',
-      'Aggregated renewable PPAs lock in flat, predictable tariffs for 10 to 15 years.'
+      'Industrial units and MSMEs pay up to 3x higher tariffs than agricultural and domestic consumers.',
+      'Annual DISCOM tariff revision petitions continually drive power inflation across industrial clusters.',
+      'Aggregated renewable PPAs and group captive solar lock in flat, predictable tariffs for 10 to 15 years.'
     ],
     solutionHeading: 'How Sun Sutra Solves High Tariffs',
     solutionText: 'Sun Sutra aggregates power requirements across industrial clusters to negotiate institutional flat tariffs from tier-1 renewable generators, reducing delivered costs by 20% to 35% without requiring upfront CAPEX.'
   },
   '02': {
     tag: 'Procurement & Engineering',
-    readTime: '5 min read',
+    readTime: '6 min read',
     title: 'Industrial Solar Energy Procurement: A Guide for Manufacturing Plant Heads',
-    subtitle: 'From contract demand calculations to TOD slot optimization, navigating renewable energy contracts without operational disruption.',
+    subtitle: 'From contract demand calculations and group captive structuring to TOD slot optimization, navigating clean energy solutions without operational disruption.',
     stats: [
       { label: 'Typical Timeline', value: '45–60 Days' },
       { label: 'Parties Involved', value: '4+ Entities' },
       { label: 'Internal Effort', value: 'Zero with Sun Sutra' }
     ],
     paragraphs: [
-      'Procuring renewable power is fundamentally different from buying raw materials or standard factory equipment. It requires deep technical assessments of load curves, contract demand (kVA), time-of-day (TOD) drawal patterns, and transformer capacity.',
+      'Procuring industrial solar energy is fundamentally different from buying raw materials or standard factory equipment. It requires deep technical assessments of load curves, contract demand (kVA), time-of-day (TOD) drawal patterns, and transformer capacity.',
       'For a typical factory manager or CFO, interfacing with state load dispatch centers (SLDC), DISCOM sub-divisions, transmission utilities, and private power developers simultaneously creates massive administrative friction and risk of contract mispricing.',
-      'Sun Sutra unifies this entire workflow. By conducting AI-driven automated bill audits and handling all technical coordination, we remove the burden from your in-house team entirely.'
+      'Choosing between third-party open access renewable energy, group captive solar power (26% equity for CSS waiver), and rooftop RESCO models depends on your sanctioned load, monthly unit consumption, and balance-sheet goals.',
+      'Sun Sutra unifies this entire workflow. By conducting AI-driven automated electricity bill audits and handling all technical, legal, and regulatory coordination, we deliver turnkey solar power for industries with zero downtime.'
     ],
     keyPoints: [
-      'Complex load curves require precise capacity sizing to avoid deviation penalties.',
-      'Multiple regulatory clearances must be harmonized simultaneously.',
-      'Turnkey management ensures clean switchover without grid interruption.'
+      'Complex load curves require precise capacity sizing to avoid deviation penalties and maximize TOD savings.',
+      'Group captive and open access models must be matched to your plant’s kVA demand and tenure horizon.',
+      'Turnkey management ensures clean switchover and uninterrupted grid reliability.'
     ],
     solutionHeading: 'Turnkey Procurement Architecture',
     solutionText: 'We handle load modeling, technical feasibility studies, and bilateral contract structuring, delivering a seamless power procurement experience with zero downtime.'
   },
   '03': {
     tag: 'Demand Aggregation',
-    readTime: '4 min read',
+    readTime: '5 min read',
     title: 'Renewable Power Solutions India: Overcoming Fragmented I&C Demand via Aggregation',
-    subtitle: 'Why individual factory units get overlooked by major solar/wind developers, and how load pooling unlocks tier-1 pricing.',
+    subtitle: 'Why individual MSMEs and factories get overlooked by major solar developers, and how load pooling unlocks tier-1 group captive and open access pricing.',
     stats: [
       { label: 'Min Developer Scale', value: '10 MW+' },
       { label: 'Avg I&C Load', value: '250kW–1MW' },
       { label: 'Bargaining Power', value: 'Institutional' }
     ],
     paragraphs: [
-      'India’s largest renewable developers build solar parks and wind farms sized at 50 MW to 500 MW. Securing institutional project finance requires them to sign high-volume power purchase agreements with creditworthy off-takers.',
-      'Consequently, commercial and industrial enterprises needing 50 kW to 1,000 kW get turned away or offered suboptimal, expensive retail terms because their demand is fragmented and individually unviable.',
-      'Sun Sutra acts as an aggregator. By consolidating the power requirements of dozens of manufacturers across industrial clusters (such as Chakan, Bhosari, and Talegaon), we present a combined 10 MW+ portfolio that commands institutional pricing.'
+      'India’s largest renewable energy developers build solar parks and wind farms sized at 50 MW to 500 MW. Securing institutional project finance requires them to sign high-volume power purchase agreements with creditworthy off-takers.',
+      'Consequently, commercial and industrial enterprises—especially MSMEs needing 100 kW to 1,000 kW—get turned away or offered suboptimal retail terms because their individual electricity demand is too fragmented for utility-scale developers.',
+      'Sun Sutra acts as a specialized renewable energy aggregator. By consolidating the power requirements of dozens of manufacturers across industrial clusters (such as Chakan, Bhosari, and Talegaon), we present a combined 10 MW+ portfolio that commands institutional PPA pricing.',
+      'This aggregated demand model brings tier-1 group captive renewable energy and open access solar power within reach of mid-scale factories, helping them reduce industrial electricity costs on par with large conglomerates.'
     ],
     keyPoints: [
-      'Tier-1 generators only entertain large corporate off-takers due to banking constraints.',
-      'Individual I&C consumers lack the transaction volume to negotiate favorable PPA terms.',
-      'Demand aggregation levels the playing field, securing tier-1 tariffs for mid-scale industrials.'
+      'Tier-1 generators prioritize large corporate off-takers due to project financing constraints.',
+      'Individual I&C consumers and MSMEs lack the transaction volume to negotiate favorable PPA terms alone.',
+      'Demand aggregation unlocks institutional group captive and open access tariffs for mid-scale industries.'
     ],
     solutionHeading: 'Aggregated Industrial Buyer Pool',
     solutionText: 'By pooling multi-factory demand across Maharashtra MIDC clusters, Sun Sutra secures bulk utility-scale pricing normally reserved for conglomerate buyers.'

@@ -103,8 +103,8 @@ export default function Home() {
             color: 'var(--foreground)',
             marginBottom: '2rem'
           }}>
-            <span style={{ fontWeight: 300, fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#a0a0a0' }}>POWERING</span>
-            <span style={{ fontWeight: 800, fontSize: 'clamp(2.5rem, 6vw, 3.5rem)' }}>INDUSTRIES</span>
+            <span style={{ fontWeight: 300, fontSize: 'clamp(1.75rem, 4.2vw, 2.5rem)', color: '#a0a0a0' }}>RENEWABLE ENERGY</span>
+            <span style={{ fontWeight: 800, fontSize: 'clamp(2.25rem, 5.2vw, 3.25rem)' }}>SOLUTIONS INDIA</span>
           </h1>
           <p className="home-hero-subtext" style={{
             fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
@@ -113,9 +113,9 @@ export default function Home() {
             lineHeight: 1.6,
             fontFamily: 'var(--ff-body)'
           }}>
-            Helping I&C (Industrial and Commercial) consumers reduce electricity costs through renewable energy aggregation and open-access procurement models.
+            Helping I&C (Industrial and Commercial) consumers and MSMEs reduce electricity costs through industrial solar energy, group captive solar power, and open-access renewable energy models.
           </p>
-          <div style={{ display: 'flex', gap: '1rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
             <Link to="/analysis" style={{
               background: 'var(--foreground)',
               color: 'var(--background)',
@@ -128,6 +128,20 @@ export default function Home() {
               letterSpacing: '0.05em'
             }}>
               COST ANALYSIS
+            </Link>
+            <Link to="/solutions" style={{
+              background: 'var(--surface)',
+              color: 'var(--foreground)',
+              border: '1px solid var(--border)',
+              padding: '16px 28px',
+              borderRadius: '9999px',
+              textDecoration: 'none',
+              fontFamily: 'var(--ff-display)',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              letterSpacing: '0.05em'
+            }}>
+              SOLUTIONS
             </Link>
           </div>
         </div>
