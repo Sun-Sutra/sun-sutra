@@ -8,6 +8,8 @@ import WhyNow from '../components/WhyNow'
 import FAQ from '../components/FAQ'
 import Ticker from '../components/Ticker'
 import ProjectionChart from '../components/ProjectionChart'
+import OngoingEvents from '../components/OngoingEvents'
+import FloatingEventButton from '../components/FloatingEventButton'
 import { useFadeIn, useParallax, SectionLabel, SectionHeading, SectionBody, sectionPad, container } from '../components/utils'
 
 export default function Home() {
@@ -169,6 +171,9 @@ export default function Home() {
           />
         </div>
       </div>
+
+      {/* Ongoing Events Section */}
+      <OngoingEvents />
 
       {/* Trust & Impact Ticker */}
       <Ticker />
@@ -536,6 +541,9 @@ export default function Home() {
 
       {/* FAQ Section */}
       <FAQ />
+
+      {/* Floating shortcut to Ongoing Events (homepage only) */}
+      <FloatingEventButton />
 
       <style>{`
         .custom-slider::-webkit-slider-thumb {
