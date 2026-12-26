@@ -1,141 +1,237 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import navLogo from '../assets/nav.png'
+import sunsutraLogo from '../assets/shared/logo_rectangle.png'
+import { useAuth } from '../context/AuthContext'
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+  const location = useLocation()
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const { isAuthenticated, user } = useAuth()
 
   const links = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About Us' },
-    { to: '/solutions', label: 'Solutions' },
-    { to: '/market', label: 'Market & Model' },
+    { to: '/', label: 'HOME' },
+    { to: '/about', label: 'ABOUT US' },
+    { to: '/solutions', label: 'SOLUTIONS' },
+    { to: '/contact', label: 'PARTNER WITH US' },
+    ...(isAuthenticated
+      ? [{ to: '/profile', label: user?.name ? user.name.toUpperCase() : 'PROFILE' }]
+      : [{ to: '/login', label: 'LOGIN' }])
   ]
 
-  return (
-    <div style={{
-      position: 'fixed', top: scrolled ? 16 : 0, left: 0, right: 0, zIndex: 100,
-      padding: scrolled ? '0 2rem' : '1rem 2rem',
-      transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-      display: 'flex', justifyContent: 'center'
-    }}>
-      <nav style={{
-        width: '100%', maxWidth: 1200, height: 64,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        background: scrolled ? 'rgba(253,252,248,0.7)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
-        border: scrolled ? '1px solid rgba(222, 216, 207, 0.5)' : '1px solid transparent',
-        borderRadius: scrolled ? '9999px' : 0,
-        padding: '0 1.5rem',
-        transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-        boxShadow: scrolled ? 'var(--shadow-soft)' : 'none',
-      }}>
-        <Link to="/" style={{display:'flex',alignItems:'center',textDecoration:'none'}}>
-          <div style={{ height: 40, display:'flex', alignItems:'center', marginTop: '-5px' }}>
-            <img src={navLogo} alt="Sun Sutra" style={{ height: '100%', width: 'auto', objectFit: 'contain' }} />
-          </div>
-        </Link>
+  const [prevPath, setPrevPath] = useState(location.pathname)
+  if (prevPath !== location.pathname) {
+    setPrevPath(location.pathname)
+    setIsOpen(false)
+  }
 
-        {/* Desktop links */}
-        <ul style={{display:'flex',alignItems:'center',gap:'2.5rem',listStyle:'none'}} className="desktop-nav">
+  // Close mobile menu if window is resized above mobile breakpoint (900px)
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 900) {
+        setIsOpen(false)
+      }
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  return (
+    <nav className="site-nav" style={{
+      position: 'sticky',
+      top: 0,
+      zIndex: 50,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: '20px 60px',
+      background: 'rgba(255, 255, 255, 0.9)',
+      backdropFilter: 'blur(12px)',
+      WebkitBackdropFilter: 'blur(12px)',
+      borderBottom: '1px solid var(--border)',
+      borderTopLeftRadius: 'inherit',
+      borderTopRightRadius: 'inherit',
+      transition: 'padding 0.3s ease'
+    }}>
+      {/* Logo Container (Left) */}
+      <div style={{ display: 'flex', alignItems: 'center' }}>
+        <NavLink to="/" style={{ display: 'flex', alignItems: 'center' }} onClick={() => setIsOpen(false)}>
+          <img src={sunsutraLogo} alt="Sun Sutra - Renewable Energy Company India" style={{ height: 42, width: 'auto', objectFit: 'contain' }} />
+        </NavLink>
+      </div>
+
+      {/* Desktop Links (Center) */}
+      <ul className="desktop-nav-links" style={{ display: 'flex', gap: 'clamp(1.5rem, 2.2vw, 2.5rem)', listStyle: 'none', alignItems: 'center', margin: 0, padding: 0 }}>
+        {links.map(l => (
+          <li key={l.to}>
+            <NavLink
+              to={l.to}
+              style={({ isActive }) => ({
+                color: 'var(--foreground)',
+                textDecoration: 'none',
+                fontSize: 12,
+                fontFamily: 'var(--ff-display)',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                paddingBottom: '4px',
+                borderBottom: isActive ? '2px solid var(--foreground)' : '2px solid transparent',
+                transition: 'border-color 0.3s'
+              })}
+            >
+              {l.label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop Button Container (Right) */}
+      <div className="desktop-nav-cta" style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <NavLink to="/analysis" style={{
+          background: 'var(--foreground)',
+          color: 'var(--background)',
+          padding: '12px 24px',
+          borderRadius: '9999px',
+          textDecoration: 'none',
+          fontSize: 12,
+          fontFamily: 'var(--ff-display)',
+          fontWeight: 700,
+          letterSpacing: '0.1em',
+          transition: 'transform 0.2s ease, opacity 0.2s ease'
+        }}>
+          GET ANALYSIS
+        </NavLink>
+      </div>
+
+      {/* Mobile Hamburger Toggle Button */}
+      <button
+        onClick={() => setIsOpen(prev => !prev)}
+        aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={isOpen}
+        className="mobile-hamburger-btn"
+        style={{
+          display: 'none',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: 44,
+          height: 44,
+          borderRadius: '12px',
+          border: '1px solid var(--border)',
+          background: 'var(--surface)',
+          color: 'var(--foreground)',
+          cursor: 'pointer',
+          padding: 0,
+          zIndex: 60,
+          transition: 'all 0.2s ease'
+        }}
+      >
+        {isOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+
+      {/* Mobile Drawer Menu */}
+      <div
+        className={`mobile-nav-drawer ${isOpen ? 'open' : ''}`}
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: '100vh',
+          width: '100vw',
+          background: 'rgba(255, 255, 255, 0.98)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          zIndex: 55,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: '2rem',
+          padding: '2rem',
+          opacity: isOpen ? 1 : 0,
+          pointerEvents: isOpen ? 'auto' : 'none',
+          transform: isOpen ? 'translateY(0)' : 'translateY(-100%)',
+          transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease'
+        }}
+      >
+        <div style={{
+          position: 'absolute',
+          top: 20,
+          left: 20
+        }}>
+          <NavLink to="/" onClick={() => setIsOpen(false)}>
+            <img src={sunsutraLogo} alt="Sun Sutra" style={{ height: 38 }} />
+          </NavLink>
+        </div>
+
+        <ul style={{
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '1.75rem'
+        }}>
           {links.map(l => (
             <li key={l.to}>
               <NavLink
                 to={l.to}
+                onClick={() => setIsOpen(false)}
                 style={({ isActive }) => ({
-                  color: isActive ? 'var(--primary)' : 'var(--muted-foreground)',
+                  color: 'var(--foreground)',
                   textDecoration: 'none',
-                  fontSize: 15,
-                  fontWeight: isActive ? 600 : 500,
-                  transition: 'color 0.3s',
-                  position: 'relative'
-                })}
-                onMouseEnter={e => { if (!e.currentTarget.classList.contains('active')) e.currentTarget.style.color='var(--foreground)' }}
-                onMouseLeave={e => { if (!e.currentTarget.classList.contains('active')) e.currentTarget.style.color='var(--muted-foreground)' }}
-              >
-                {({ isActive }) => (
-                  <>
-                    {l.label}
-                    {isActive && (
-                      <span style={{
-                        position: 'absolute', bottom: -6, left: '50%', transform: 'translateX(-50%)',
-                        width: 4, height: 4, borderRadius: '50%', background: 'var(--primary)'
-                      }}/>
-                    )}
-                  </>
-                )}
-              </NavLink>
-            </li>
-          ))}
-          <li>
-            <Link to="/contact" className="btn-organic" style={{
-              background:'var(--primary)',color:'var(--primary-foreground)',
-              padding:'10px 24px',fontSize:15,textDecoration:'none',
-              boxShadow:'var(--shadow-soft)'
-            }}>
-              Get Analysis
-            </Link>
-          </li>
-        </ul>
-
-        {/* Mobile toggle */}
-        <button onClick={() => setMenuOpen(!menuOpen)} style={{
-          display:'none', background:'none', border:'none',
-          color:'var(--foreground)', cursor:'pointer',
-        }} className="mobile-toggle">
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-
-        {/* Mobile menu */}
-        {menuOpen && (
-          <div style={{
-            position:'absolute', top: 80, left: '1rem', right: '1rem',
-            background:'var(--surface)',
-            border:'1px solid var(--border)', borderRadius: '2rem',
-            padding:'2rem', display:'flex', flexDirection:'column',
-            gap:'1.5rem', zIndex:99, boxShadow: 'var(--shadow-float)'
-          }}>
-            {links.map(l => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                onClick={() => setMenuOpen(false)}
-                style={({ isActive }) => ({
-                  color: isActive ? 'var(--primary)' : 'var(--muted-foreground)',
-                  textDecoration: 'none',
-                  fontSize: 18,
+                  fontSize: '1.25rem',
                   fontFamily: 'var(--ff-display)',
-                  fontWeight: isActive ? 700 : 500
+                  fontWeight: 800,
+                  letterSpacing: '0.1em',
+                  paddingBottom: '6px',
+                  borderBottom: isActive ? '3px solid var(--foreground)' : '3px solid transparent',
+                  transition: 'all 0.3s ease'
                 })}
               >
                 {l.label}
               </NavLink>
-            ))}
-            <Link to="/contact" onClick={() => setMenuOpen(false)} className="btn-organic" style={{
-              background:'var(--primary)',color:'var(--primary-foreground)',
-              padding:'12px 24px',fontSize:16,textDecoration:'none',
-              textAlign:'center', marginTop: '1rem', justifyContent: 'center'
-            }}>
-              Get Analysis
-            </Link>
-          </div>
-        )}
+            </li>
+          ))}
+        </ul>
 
-        <style>{`
-          @media (max-width: 900px) {
-            .desktop-nav { display: none !important; }
-            .mobile-toggle { display: block !important; }
+        <NavLink
+          to="/analysis"
+          onClick={() => setIsOpen(false)}
+          style={{
+            background: 'var(--foreground)',
+            color: 'var(--background)',
+            padding: '16px 36px',
+            borderRadius: '9999px',
+            textDecoration: 'none',
+            fontSize: '0.95rem',
+            fontFamily: 'var(--ff-display)',
+            fontWeight: 800,
+            letterSpacing: '0.1em',
+            boxShadow: 'var(--shadow-card)',
+            marginTop: '1rem'
+          }}
+        >
+          GET ANALYSIS
+        </NavLink>
+      </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .site-nav {
+            padding: 16px 20px !important;
           }
-        `}</style>
-      </nav>
-    </div>
+          .desktop-nav-links,
+          .desktop-nav-cta {
+            display: none !important;
+          }
+          .mobile-hamburger-btn {
+            display: flex !important;
+          }
+        }
+      `}</style>
+    </nav>
   )
 }

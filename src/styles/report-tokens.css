@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Report design tokens — scoped under .report-viewport so they never
+   bleed into the main Sunsutra site.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap");
+
+.report-viewport {
+  /* --- Brand palette matching main website --- */
+  --rpt-color-primary: #1c1d20;
+  --rpt-color-primary-light: #2d3036;
+  --rpt-color-primary-tint: #f0fdf4;
+  --rpt-color-secondary: #374151;
+  --rpt-color-secondary-light: #6b7280;
+  --rpt-color-accent: #10b981;
+  --rpt-color-accent-tint: #ecfdf5;
+
+  --rpt-color-bg: #ffffff;
+  --rpt-color-bg-subtle: #f8f9fa;
+  --rpt-color-border: #e5e7eb;
+  --rpt-color-border-strong: #d1d5db;
+
+  --rpt-color-positive: #10b981;
+  --rpt-color-negative: #ef4444;
+
+  /* --- Fonts matching website --- */
+  --rpt-font-display: "Montserrat", -apple-system, sans-serif;
+  --rpt-font-body: "Inter", -apple-system, sans-serif;
+  --rpt-font-mono: "SFMono-Regular", Consolas, monospace;
+
+  /* --- Spacing scale --- */
+  --rpt-space-1: 4px;
+  --rpt-space-2: 8px;
+  --rpt-space-3: 12px;
+  --rpt-space-4: 16px;
+  --rpt-space-5: 24px;
+  --rpt-space-6: 32px;
+  --rpt-space-7: 48px;
+
+  --rpt-radius-sm: 8px;
+  --rpt-radius-md: 12px;
+  --rpt-radius-lg: 16px;
+
+  --rpt-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* Map scoped tokens */
+  --color-primary: var(--rpt-color-primary);
+  --color-primary-light: var(--rpt-color-primary-light);
+  --color-primary-tint: var(--rpt-color-primary-tint);
+  --color-secondary: var(--rpt-color-secondary);
+  --color-secondary-light: var(--rpt-color-secondary-light);
+  --color-accent: var(--rpt-color-accent);
+  --color-accent-tint: var(--rpt-color-accent-tint);
+  --color-bg: var(--rpt-color-bg);
+  --color-bg-subtle: var(--rpt-color-bg-subtle);
+  --color-border: var(--rpt-color-border);
+  --color-border-strong: var(--rpt-color-border-strong);
+  --color-positive: var(--rpt-color-positive);
+  --color-negative: var(--rpt-color-negative);
+  --font-display: var(--rpt-font-display);
+  --font-body: var(--rpt-font-body);
+  --font-mono: var(--rpt-font-mono);
+  --space-1: var(--rpt-space-1);
+  --space-2: var(--rpt-space-2);
+  --space-3: var(--rpt-space-3);
+  --space-4: var(--rpt-space-4);
+  --space-5: var(--rpt-space-5);
+  --space-6: var(--rpt-space-6);
+  --space-7: var(--rpt-space-7);
+  --radius-sm: var(--rpt-radius-sm);
+  --radius-md: var(--rpt-radius-md);
+  --radius-lg: var(--rpt-radius-lg);
+  --shadow-card: var(--rpt-shadow-card);
+
+  /* Reset type inside the report container */
+  font-family: var(--rpt-font-body);
+  color: var(--rpt-color-secondary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  box-sizing: border-box;
+}
+
+.report-viewport *,
+.report-viewport *::before,
+.report-viewport *::after {
+  box-sizing: border-box;
+}
+
+.report-viewport h1,
+.report-viewport h2,
+.report-viewport h3,
+.report-viewport h4 {
+  font-family: var(--rpt-font-display);
+  color: var(--rpt-color-primary);
+  margin: 0;
+}
+
+.report-viewport p {
+  margin: 0;
+}
+
+.report-viewport table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.report-viewport img {
+  max-width: 100%;
+  display: block;
+}

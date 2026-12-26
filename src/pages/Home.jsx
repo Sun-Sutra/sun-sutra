@@ -1,143 +1,526 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Hero from '../components/Hero'
+import { ArrowRight, Sun, Wind, Layers, Zap, Leaf, Award, Calculator, ShieldCheck, Edit3, Sliders, RotateCcw, Check, Sparkles } from 'lucide-react'
+import heroImg from '../assets/shared/industrial-solar-renewable-energy-india-hero.jpg'
 import WhatWeDoCarousel from '../components/WhatWeDoCarousel'
-import { useFadeIn, SectionLabel, SectionHeading, SectionBody, sectionPad, container, organicCardStyle } from '../components/utils'
-import { ArrowRight } from 'lucide-react'
-import savingImg from '../assets/saving.jpg'
+import SolutionsPortfolio from '../components/SolutionsPortfolio'
+import WhyNow from '../components/WhyNow'
+import FAQ from '../components/FAQ'
+import Ticker from '../components/Ticker'
+import ProjectionChart from '../components/ProjectionChart'
+import { useFadeIn, useParallax, SectionLabel, SectionHeading, SectionBody, sectionPad, container } from '../components/utils'
 
 export default function Home() {
   const calcRef = useFadeIn()
-  const featuresRef = useFadeIn()
+  const parallaxRef = useParallax(0.15)
 
   // Savings Calculator State
   const [bill, setBill] = useState(250000)
+  const [isCustomBill, setIsCustomBill] = useState(false)
+  const [customBillInput, setCustomBillInput] = useState('1500000')
 
   // Calculations
-  const currentRate = 8 
-  const voltaraRate = 5.5
+  const currentRate = 9.5 // Average grid rate
+  const sunSutraRate = 6.5 // Sun Sutra flat aggregated PPA tariff
   const units = bill / currentRate
-  const newBill = units * voltaraRate
+  const newBill = units * sunSutraRate
   const monthlySavings = bill - newBill
   const annualSavings = monthlySavings * 12
+  const co2Offset = units * 12 * 0.71 / 1000 // in metric tons
 
   const formatCurrency = (val) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 0
-    }).format(val)
+    }).format(val || 0)
+  }
+
+  const formatIndianWords = (val) => {
+    if (!val || val <= 0) return '₹0'
+    if (val >= 10000000) {
+      const cr = val / 10000000
+      return `₹${cr % 1 === 0 ? cr : cr.toFixed(2)} Crore${cr > 1 ? 's' : ''}`
+    }
+    if (val >= 100000) {
+      const l = val / 100000
+      return `₹${l % 1 === 0 ? l : l.toFixed(2)} Lakh${l > 1 ? 's' : ''}`
+    }
+    return `₹${(val / 1000).toFixed(0)}k`
+  }
+
+  const handleEnableCustom = (initialVal = 1500000) => {
+    setIsCustomBill(true)
+    const targetVal = bill > 1000000 ? bill : initialVal
+    setCustomBillInput(String(targetVal))
+    setBill(targetVal)
+  }
+
+  const handleCustomInputChange = (e) => {
+    const rawVal = e.target.value.replace(/[^0-9]/g, '')
+    setCustomBillInput(rawVal)
+    const num = Number(rawVal)
+    if (!isNaN(num) && num > 0) {
+      setBill(num)
+    }
+  }
+
+  const handleCustomPreset = (amount) => {
+    setCustomBillInput(String(amount))
+    setBill(amount)
+  }
+
+  const handleSwitchToSlider = () => {
+    setIsCustomBill(false)
+    if (bill > 1000000) {
+      setBill(1000000)
+    }
   }
 
   return (
     <>
-      <Hero />
+      {/* Redesigned Minimalist Hero Section */}
+      <div className="home-hero-container" style={{
+        display: 'flex',
+        flex: 'none',
+        height: '75vh',
+        padding: '50px 60px 20px 60px',
+        gap: '40px'
+      }}>
+        {/* Left Text Content */}
+        <div className="home-hero-text" style={{
+          flex: '0 0 35%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end',
+          paddingBottom: '40px'
+        }}>
+          <h1 style={{
+            display: 'flex',
+            flexDirection: 'column',
+            lineHeight: 1.1,
+            letterSpacing: '-0.02em',
+            color: 'var(--foreground)',
+            marginBottom: '2rem'
+          }}>
+            <span style={{ fontWeight: 300, fontSize: 'clamp(1.75rem, 4.2vw, 2.5rem)', color: '#a0a0a0' }}>RENEWABLE ENERGY</span>
+            <span style={{ fontWeight: 800, fontSize: 'clamp(2.25rem, 5.2vw, 3.25rem)' }}>SOLUTIONS INDIA</span>
+          </h1>
+          <p className="home-hero-subtext" style={{
+            fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)',
+            color: 'var(--muted-foreground)',
+            marginBottom: '2.5rem',
+            lineHeight: 1.6,
+            fontFamily: 'var(--ff-body)'
+          }}>
+            Helping I&C (Industrial and Commercial) consumers and MSMEs reduce electricity costs through industrial solar energy, group captive solar power, and open-access renewable energy models.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+            <Link to="/analysis" style={{
+              background: 'var(--foreground)',
+              color: 'var(--background)',
+              padding: '16px 32px',
+              borderRadius: '9999px',
+              textDecoration: 'none',
+              fontFamily: 'var(--ff-display)',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              letterSpacing: '0.05em'
+            }}>
+              COST ANALYSIS
+            </Link>
+            <Link to="/solutions" style={{
+              background: 'var(--surface)',
+              color: 'var(--foreground)',
+              border: '1px solid var(--border)',
+              padding: '16px 28px',
+              borderRadius: '9999px',
+              textDecoration: 'none',
+              fontFamily: 'var(--ff-display)',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              letterSpacing: '0.05em'
+            }}>
+              SOLUTIONS
+            </Link>
+          </div>
+        </div>
+
+        {/* Right Image Content */}
+        <div className="home-hero-image" style={{
+          flex: 1,
+          position: 'relative',
+          overflow: 'hidden',
+          borderRadius: '16px'
+        }}>
+          <img 
+            ref={parallaxRef}
+            src={heroImg} 
+            alt="Sun Sutra renewable energy solutions and industrial solar power in India"  
+            style={{
+              width: '100%',
+              height: '130%',
+              marginTop: '-15%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              display: 'block',
+              willChange: 'transform'
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Trust & Impact Ticker */}
+      <Ticker />
 
       {/* Savings Calculator Section */}
-      <section ref={calcRef} style={{ ...sectionPad, background: 'var(--muted)', borderTop: '1px solid var(--border)', overflow: 'hidden' }}>
-        <div className="blob-bg blob-3" style={{ top: '10%', left: '-5%', width: 500, height: 500 }} />
+      <section ref={calcRef} style={{ ...sectionPad, background: 'transparent', borderTop: '1px solid var(--border)', overflow: 'hidden' }}>
         <div style={{...container, position: 'relative', zIndex: 1}}>
-          <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: 800, margin: '0 auto 4rem' }}>
-            <SectionLabel>Instant Savings Estimator</SectionLabel>
-            <SectionHeading>See How Much You Can Save</SectionHeading>
+          <div style={{ textAlign: 'center', marginBottom: '3.5rem', maxWidth: 800, margin: '0 auto 3.5rem' }}>
+            <SectionLabel style={{ color: 'var(--muted-foreground)' }}>Instant Savings Estimator</SectionLabel>
+            <SectionHeading style={{ fontFamily: 'var(--ff-display)', fontWeight: 800 }}>See Your Potential Savings</SectionHeading>
             <SectionBody style={{ margin: '0 auto' }}>
-              MSMEs in Maharashtra are saving up to 30% on electricity costs by switching to our aggregated renewable energy model.
+              Slide your monthly electricity bill or enter custom load to instantly calculate estimated savings under a Sun Sutra flat PPA agreement.
             </SectionBody>
           </div>
 
           <div style={{
-            ...organicCardStyle,
-            display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '4rem', alignItems: 'center',
-            padding: '4rem', borderRadius: '4rem 2rem 5rem 2rem'
+            background: '#ffffff',
+            display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '3.5rem', alignItems: 'stretch',
+            padding: '3rem', borderRadius: '40px', border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-card)'
           }} className="calc-container">
-            {/* Input Slider */}
-            <div>
-              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1.8rem', fontWeight: 700, marginBottom: '2rem', color: 'var(--foreground)' }}>
-                Your Current Consumption
-              </h3>
-              <div style={{ marginBottom: '3rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', fontWeight: 600 }}>
-                  <span style={{ color: 'var(--muted-foreground)' }}>Monthly Electricity Bill</span>
-                  <span style={{ color: 'var(--primary)', fontSize: '1.4rem' }}>{formatCurrency(bill)}</span>
+            
+            {/* Input Controls Column */}
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1.5rem', fontWeight: 800, marginBottom: '2rem', color: 'var(--foreground)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  Adjust Monthly Electricity Bill
+                </h3>
+
+                {/* Monthly Electricity Bill Section */}
+                <div style={{ marginBottom: '2rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div>
+                      <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--foreground)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block' }}>
+                        Monthly Facility Electricity Bill
+                      </span>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <strong style={{ color: 'var(--foreground)', fontSize: '1.6rem', fontFamily: 'var(--ff-display)', display: 'block', lineHeight: 1.1 }}>
+                        {formatCurrency(bill)}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {/* Mode Switcher Tabs */}
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    background: 'var(--muted)',
+                    padding: '4px',
+                    borderRadius: '12px',
+                    marginBottom: '1.25rem',
+                    border: '1px solid var(--border)',
+                    gap: '4px'
+                  }}>
+                    <button
+                      type="button"
+                      onClick={handleSwitchToSlider}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                        padding: '8px 10px',
+                        borderRadius: '8px',
+                        border: 'none',
+                        background: !isCustomBill ? 'var(--surface)' : 'transparent',
+                        color: !isCustomBill ? 'var(--foreground)' : 'var(--muted-foreground)',
+                        fontWeight: !isCustomBill ? 700 : 500,
+                        fontSize: '0.82rem',
+                        cursor: 'pointer',
+                        boxShadow: !isCustomBill ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
+                        transition: 'all 0.2s ease'
+                      }}
+                    >
+                      Slider (₹50k – ₹10L)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleEnableCustom(bill > 1000000 ? bill : 1500000)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                        padding: '8px 10px',
+                        borderRadius: '8px',
+                        border: 'none',
+                        background: isCustomBill ? 'var(--foreground)' : 'transparent',
+                        color: isCustomBill ? 'var(--background)' : 'var(--foreground)',
+                        fontWeight: 700,
+                        fontSize: '0.82rem',
+                        cursor: 'pointer',
+                        boxShadow: isCustomBill ? '0 2px 8px rgba(0,0,0,0.15)' : 'none',
+                        transition: 'all 0.2s ease'
+                      }}
+                    >
+                      Custom (&gt; ₹10L)
+                    </button>
+                  </div>
+
+                  {!isCustomBill ? (
+                    /* Standard Slider Mode */
+                    <div>
+                      <input
+                        type="range"
+                        min="50000"
+                        max="1000000"
+                        step="10000"
+                        value={Math.min(bill, 1000000)}
+                        onChange={(e) => setBill(Number(e.target.value))}
+                        style={{
+                          width: '100%', height: 8, borderRadius: 4,
+                          background: 'var(--border)', outline: 'none',
+                          WebkitAppearance: 'none', cursor: 'pointer',
+                        }}
+                        className="custom-slider"
+                      />
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: 'var(--muted-foreground)', marginTop: '0.75rem', fontWeight: 600 }}>
+                        <span onClick={() => setBill(50000)} style={{ cursor: 'pointer' }}>₹50k</span>
+                        <span onClick={() => setBill(500000)} style={{ cursor: 'pointer' }}>₹5L</span>
+                        <button
+                          type="button"
+                          onClick={() => handleEnableCustom(1500000)}
+                          style={{
+                            border: '1px solid var(--border)',
+                            background: 'var(--muted)',
+                            color: 'var(--foreground)',
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 4,
+                            transition: 'all 0.2s ease'
+                          }}
+                          onMouseEnter={e => {
+                            e.currentTarget.style.borderColor = 'var(--foreground)';
+                            e.currentTarget.style.background = 'var(--surface)';
+                          }}
+                          onMouseLeave={e => {
+                            e.currentTarget.style.borderColor = 'var(--border)';
+                            e.currentTarget.style.background = 'var(--muted)';
+                          }}
+                        >
+                          ₹10L+
+                        </button>
+                      </div>
+
+                      {/* Prompt / Callout to type custom bill above 10L */}
+                      <div style={{
+                        marginTop: '1rem',
+                        padding: '10px 14px',
+                        borderRadius: '12px',
+                        background: 'rgba(16, 185, 129, 0.07)',
+                        border: '1px dashed rgba(16, 185, 129, 0.35)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        fontSize: '0.82rem'
+                      }}>
+                        <span style={{ color: 'var(--muted-foreground)' }}>
+                          Monthly bill above <strong style={{ color: 'var(--foreground)' }}>₹10 Lakhs</strong>?
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleEnableCustom(1500000)}
+                          style={{
+                            background: 'var(--foreground)',
+                            border: 'none',
+                            color: 'var(--background)',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 5,
+                            fontSize: '0.78rem',
+                            padding: '5px 10px',
+                            borderRadius: '6px',
+                            transition: 'all 0.2s ease'
+                          }}
+                          onMouseEnter={e => e.currentTarget.style.opacity = '0.9'}
+                          onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                        >
+                          Type Custom Bill &gt; ₹10L 
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Custom Bill Input Mode (> 10L) */
+                    <div style={{
+                      background: 'var(--background)',
+                      border: '1px solid var(--border)',
+                      borderRadius: '16px',
+                      padding: '1.25rem',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.03)'
+                    }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                        <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--foreground)' }}>
+                          Enter Monthly Electricity Bill (₹):
+                        </label>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>
+                          Type amount in Rupees
+                        </span>
+                      </div>
+                      
+                      <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                        <span style={{
+                          position: 'absolute',
+                          left: '14px',
+                          fontSize: '1.25rem',
+                          fontWeight: 800,
+                          color: 'var(--foreground)',
+                          pointerEvents: 'none'
+                        }}>
+                          ₹
+                        </span>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          placeholder="e.g. 1500000"
+                          value={customBillInput}
+                          onChange={handleCustomInputChange}
+                          autoFocus
+                          style={{
+                            width: '100%',
+                            padding: '12px 14px 12px 34px',
+                            fontSize: '1.25rem',
+                            fontWeight: 800,
+                            fontFamily: 'var(--ff-display)',
+                            borderRadius: '12px',
+                            border: '2px solid var(--primary)',
+                            background: 'var(--surface)',
+                            color: 'var(--foreground)',
+                            outline: 'none',
+                            boxShadow: '0 0 0 3px rgba(93, 112, 82, 0.12)'
+                          }}
+                        />
+                      </div>
+
+
+                      {/* Quick High-Load Presets */}
+                      <div style={{ marginTop: '1.1rem', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
+                        <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '8px' }}>
+                          Quick High-Load Tiers:
+                        </span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {[
+                            { label: '₹12 Lakhs', val: 1200000 },
+                            { label: '₹15 Lakhs', val: 1500000 },
+                            { label: '₹25 Lakhs', val: 2500000 },
+                            { label: '₹50 Lakhs', val: 5000000 },
+                            { label: '₹1 Crore', val: 10000000 },
+                            { label: '₹2.5 Cr', val: 25000000 },
+                          ].map(tier => (
+                            <button
+                              key={tier.val}
+                              type="button"
+                              onClick={() => handleCustomPreset(tier.val)}
+                              style={{
+                                border: bill === tier.val ? '1px solid var(--foreground)' : '1px solid var(--border)',
+                                background: bill === tier.val ? 'var(--foreground)' : 'var(--muted)',
+                                color: bill === tier.val ? 'var(--background)' : 'var(--foreground)',
+                                padding: '6px 12px',
+                                borderRadius: '8px',
+                                fontSize: '0.78rem',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                                transition: 'all 0.2s ease'
+                              }}
+                              onMouseEnter={e => {
+                                if (bill !== tier.val) {
+                                  e.currentTarget.style.borderColor = 'var(--foreground)';
+                                }
+                              }}
+                              onMouseLeave={e => {
+                                if (bill !== tier.val) {
+                                  e.currentTarget.style.borderColor = 'var(--border)';
+                                }
+                              }}
+                            >
+                              {tier.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <input
-                  type="range"
-                  min="50000"
-                  max="1000000"
-                  step="10000"
-                  value={bill}
-                  onChange={(e) => setBill(Number(e.target.value))}
+
+                {/* Real-time Metrics Card */}
+                <div style={{
+                  background: 'var(--background)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '24px',
+                  padding: '1.75rem',
+                  marginBottom: '2rem',
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: '1.5rem'
+                }}>
+                  <div>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--muted-foreground)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      EST. MONTHLY SAVINGS
+                    </span>
+                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#10b981', fontFamily: 'var(--ff-display)', marginTop: 4 }}>
+                      {formatCurrency(monthlySavings)}
+                    </div>
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--muted-foreground)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      ANNUAL REDUCTION
+                    </span>
+                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#eab308', fontFamily: 'var(--ff-display)', marginTop: 4 }}>
+                      {formatCurrency(annualSavings)}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Action Toolbar */}
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <Link
+                  to={`/analysis?bill=${bill}`}
                   style={{
-                    width: '100%', height: 8, borderRadius: 4,
-                    background: 'rgba(222,216,207,0.8)', outline: 'none',
-                    WebkitAppearance: 'none', cursor: 'pointer',
+                    flex: 1,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 8,
+                    background: 'var(--foreground)',
+                    color: 'var(--background)',
+                    padding: '16px 24px',
+                    borderRadius: '9999px',
+                    textDecoration: 'none',
+                    fontFamily: 'var(--ff-display)',
+                    fontWeight: 700,
+                    fontSize: '0.9rem',
+                    boxShadow: 'var(--shadow-soft)'
                   }}
-                  className="custom-slider"
-                />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted-foreground)', marginTop: '0.75rem', fontWeight: 500 }}>
-                  <span>₹50k</span>
-                  <span>₹5L</span>
-                  <span>₹10L+</span>
-                </div>
-              </div>
-
-              <div style={{ background: 'var(--background)', padding: '2rem', borderRadius: '1.5rem', border: '1px solid rgba(222,216,207,0.5)' }}>
-                <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--foreground)' }}>Assumptions based on Pune/Chakan MIDC averages:</h4>
-                <ul style={{ fontSize: '0.95rem', color: 'var(--muted-foreground)', paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: 8, lineHeight: 1.5 }}>
-                  <li>Current industrial grid tariff of ₹9-17 per unit</li>
-                  <li>Sun Sutra tariff of ₹7-15 per unit</li>
-                  <li>No capital expenditure required from your company</li>
-                </ul>
+                >
+                  Run Precision AI Audit <ArrowRight size={16} />
+                </Link>
               </div>
             </div>
 
-            {/* Results Output */}
-            <div style={{
-              background: 'var(--primary)',
-              color: 'var(--primary-foreground)',
-              padding: '3.5rem',
-              borderRadius: '2rem 4rem 2rem 5rem',
-              boxShadow: 'var(--shadow-deep)',
-              display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-              minHeight: 400, position: 'relative', overflow: 'hidden'
-            }}>
-              <div className="pattern-vertical-lines-sm" style={{ position: 'absolute', inset: 0, opacity: 0.6, pointerEvents: 'none' }} />
-              <div className="blob-bg" style={{
-                top: '-20%', right: '-20%', width: 300, height: 300,
-                background: 'rgba(255,255,255,0.1)', borderRadius: '50% 50% 20% 80% / 25% 80% 20% 75%',
-                filter: 'blur(30px)'
-              }} />
-
-              <div style={{position: 'relative', zIndex: 1}}>
-                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.9 }}>Estimated Savings</span>
-                <div style={{ fontFamily: 'var(--ff-display)', fontSize: '3rem', fontWeight: 800, marginTop: '0.5rem', lineHeight: 1 }}>
-                  {formatCurrency(monthlySavings)}
-                  <span style={{ fontSize: '1.2rem', fontWeight: 500, opacity: 0.9, fontFamily: 'var(--ff-body)' }}> / month</span>
-                </div>
-                <div style={{ fontSize: '1.05rem', opacity: 0.9, marginTop: '1rem', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '2rem' }}>
-                  Annual savings of <strong style={{ fontSize: '1.3rem', fontWeight: 700 }}>{formatCurrency(annualSavings)}</strong>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '2rem', position: 'relative', zIndex: 1 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, marginBottom: '0.75rem', opacity: 0.9 }}>
-                  <span>Estimated New Bill:</span>
-                  <span style={{ fontWeight: 700, fontSize: 16 }}>{formatCurrency(newBill)}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, opacity: 0.9 }}>
-                  <span>Carbon Reduction:</span>
-                  <span style={{ fontWeight: 700, fontSize: 16 }}>~{(units * 0.0008).toFixed(1)} MT CO₂/mo</span>
-                </div>
-              </div>
-
-              <Link to="/contact" className="btn-organic" style={{
-                background: 'var(--primary-foreground)', color: 'var(--primary)',
-                padding: '16px', justifyContent: 'center', fontSize: 16,
-                marginTop: '3rem', position: 'relative', zIndex: 1
-              }}>
-                Get Verified Analysis <ArrowRight size={18} />
-              </Link>
-            </div>
+            {/* Results Output - Interactive Chart */}
+            <ProjectionChart monthlyBill={bill} newBill={newBill} />
           </div>
         </div>
       </section>
@@ -145,58 +528,51 @@ export default function Home() {
       {/* Highlights Section */}
       <WhatWeDoCarousel />
 
-      {/* <Testimonials /> */}
+      {/* Solutions Portfolio / Current Focus Areas */}
+      <SolutionsPortfolio />
 
-      {/* Hero-like Call to Action */}
-      <section style={{ ...sectionPad, background: 'var(--secondary)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
-        {/* Background Image with Overlay */}
-        <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0,
-          backgroundImage: `url(${savingImg})`, backgroundSize: 'cover', backgroundPosition: 'center',
-          opacity: 0.35
-        }}>
-          <div style={{
-            position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-            background: 'linear-gradient(to bottom, rgba(193, 140, 93, 0.45), rgba(193, 140, 93, 0.8))'
-          }} />
-        </div>
-        <div className="blob-bg" style={{
-          top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: 800, height: 500, background: 'rgba(255,255,255,0.1)',
-          borderRadius: '50% 50% 20% 80% / 25% 80% 20% 75%', filter: 'blur(60px)'
-        }} />
-        <div style={{...container, position: 'relative', zIndex: 1}}>
-          <SectionLabel style={{color: 'var(--secondary-foreground)'}}>Ready to Begin?</SectionLabel>
-          <SectionHeading style={{ maxWidth: 800, margin: '0 auto 2rem', color: 'var(--secondary-foreground)' }}>Start Reducing Your Industrial Power Costs</SectionHeading>
-          <SectionBody style={{ margin: '0 auto 3rem', maxWidth: 600, color: 'rgba(255,255,255,0.9)' }}>
-            Submit a request with your facility location and monthly consumption to get a customized, certified cost analysis.
-          </SectionBody>
-          <Link to="/contact" className="btn-organic" style={{
-            background: 'var(--secondary-foreground)', color: 'var(--secondary)',
-            fontSize: 16, padding: '16px 36px', boxShadow: 'var(--shadow-float)',
-          }}>
-            Request Cost Analysis <ArrowRight size={18} />
-          </Link>
-        </div>
-      </section>
+      {/* Why Now Section */}
+      <WhyNow />
+
+      {/* FAQ Section */}
+      <FAQ />
 
       <style>{`
         .custom-slider::-webkit-slider-thumb {
           -webkit-appearance: none; appearance: none;
           width: 24px; height: 24px; border-radius: 50%;
-          background: var(--primary); cursor: pointer;
+          background: var(--foreground); cursor: pointer;
           border: 4px solid var(--background);
           box-shadow: 0 4px 10px rgba(0,0,0,0.15);
           transition: transform 0.2s ease;
         }
         .custom-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
-        @media(max-width:1024px){
-          .calc-container { grid-template-columns: 1fr !important; gap: 2rem !important; padding: 2rem !important; border-radius: 2rem !important; }
-          .features-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+        
+        @media (max-width: 900px) {
+          .home-hero-container {
+            flex-direction: column !important;
+            height: auto !important;
+            padding: 30px 20px 20px 20px !important;
+            gap: 24px !important;
+          }
+          .home-hero-text {
+            flex: none !important;
+            padding-bottom: 0 !important;
+          }
+          .home-hero-image {
+            height: 320px !important;
+            min-height: 260px !important;
+            width: 100% !important;
+          }
         }
-        @media(max-width:640px){
-          .calc-container { padding: 1.25rem !important; }
-          .calc-container h3 { font-size: 1.3rem !important; }
+        
+        @media (max-width: 1024px) {
+          .calc-container { grid-template-columns: 1fr !important; gap: 2rem !important; padding: 2rem !important; border-radius: 24px !important; }
+        }
+        
+        @media (max-width: 640px) {
+          .calc-container { padding: 1.5rem !important; border-radius: 20px !important; }
+          .home-hero-image { height: 260px !important; }
         }
       `}</style>
     </>

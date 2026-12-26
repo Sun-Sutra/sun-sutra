@@ -1,4 +1,22 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/renewable-energy-solutions", "destination": "/", "permanent": true },
+    { "source": "/industrial-solar-energy", "destination": "/", "permanent": true },
+    { "source": "/group-captive-solar", "destination": "/", "permanent": true },
+    { "source": "/open-access-renewable-energy", "destination": "/", "permanent": true },
+    { "source": "/renewable-energy-for-msmes", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|@vite/|@react-refresh|node_modules/|.*\\..*).*)",

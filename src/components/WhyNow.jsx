@@ -8,12 +8,12 @@ import {
   organicCardStyle
 } from './utils'
 
-import industrialTariffs from '../assets/industrial_tariffs.jpg'
-import fallingCosts from '../assets/falling_costs.jpg'
-import openAccess from '../assets/open_access.jpg'
-import sustainability from '../assets/sustainability.jpg'
-import expandingEcosystem from '../assets/expanding_ecosystem.jpg'
-import policyTailwinds from '../assets/policy_tailwinds.jpg'
+import industrialTariffs from '../assets/solutions/industrial-solar-energy-tariffs-india.jpg'
+import fallingCosts from '../assets/solutions/falling_costs.jpg'
+import openAccess from '../assets/solutions/open-access-renewable-energy-solar-power.jpg'
+import sustainability from '../assets/solutions/clean-energy-solutions-sustainability.jpg'
+import expandingEcosystem from '../assets/solutions/expanding_ecosystem.jpg'
+import policyTailwinds from '../assets/solutions/policy_tailwinds.jpg'
 
 const cards = [
   {
@@ -34,7 +34,7 @@ const cards = [
   {
     image: sustainability,
     title: "Sustainability Demand",
-    desc: "Export-oriented MSMEs face increasing pressure from global buyers to demonstrate credible renewable energy sourcing."
+    desc: "Export-oriented I&C businesses face increasing pressure from global buyers to demonstrate credible renewable energy sourcing."
   },
   {
     image: expandingEcosystem,
@@ -60,15 +60,6 @@ export default function WhyNow() {
         background: 'var(--muted)'
       }}
     >
-      <div
-        className="blob-bg blob-1"
-        style={{
-          top: '40%',
-          right: '0%',
-          width: 500,
-          height: 500
-        }}
-      />
 
       <div
         style={{
@@ -92,7 +83,7 @@ export default function WhyNow() {
           </SectionHeading>
 
           <SectionBody style={{ margin: '0 auto' }}>
-            Five converging forces are creating an unprecedented
+            Key converging market forces are creating an unprecedented
             window for industrial renewable energy aggregation in India.
           </SectionBody>
         </div>
@@ -166,7 +157,7 @@ export default function WhyNow() {
                 >
                   <img
                     src={card.image}
-                    alt={card.title}
+                    alt={`${card.title} - renewable energy solutions in India`}
                     loading="lazy"
                     className="why-image"
                     style={{
