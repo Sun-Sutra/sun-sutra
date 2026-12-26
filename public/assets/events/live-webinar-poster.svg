@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="poster-title poster-desc">
+  <title id="poster-title">Live Webinar — 07 Jan (Tentative Date)</title>
+  <desc id="poster-desc">Sun Sutra temporary webinar announcement visual featuring abstract green and sky-blue energy waves on a dark charcoal canvas.</desc>
+  <defs>
+    <!-- Deep charcoal brand canvas gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141619" />
+      <stop offset="52%" stop-color="#1c1d20" />
+      <stop offset="100%" stop-color="#0e1f1c" />
+    </linearGradient>
+
+    <!-- Soft ambient glows inspired by Sun Sutra logo palette -->
+    <radialGradient id="glow-emerald" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.20" />
+      <stop offset="48%" stop-color="#15803d" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#15803d" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-blue" cx="84%" cy="74%" r="52%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-bronze" cx="52%" cy="90%" r="40%">
+      <stop offset="0%" stop-color="#c18c5d" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#c18c5d" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sun Sutra S-wave ribbon gradients -->
+    <linearGradient id="wave-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84cc16" stop-opacity="0.88" />
+      <stop offset="45%" stop-color="#16a34a" stop-opacity="0.72" />
+      <stop offset="78%" stop-color="#0ea5e9" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#14532d" stop-opacity="0.6" />
+    </linearGradient>
+
+    <linearGradient id="wave-secondary" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#c18c5d" stop-opacity="0.32" />
+    </linearGradient>
+
+    <linearGradient id="ring-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84cc16" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#c18c5d" stop-opacity="0.45" />
+    </linearGradient>
+
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c18c5d" stop-opacity="0" />
+      <stop offset="30%" stop-color="#c18c5d" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="#c18c5d" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#c18c5d" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle geometric dot grid -->
+    <pattern id="dot-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#ffffff" fill-opacity="0.065" />
+    </pattern>
+
+    <clipPath id="canvas-clip">
+      <rect x="0" y="0" width="800" height="600" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#canvas-clip)">
+    <!-- Base dark background -->
+    <rect width="800" height="600" fill="url(#bg-grad)" />
+    <rect width="800" height="600" fill="url(#glow-emerald)" />
+    <rect width="800" height="600" fill="url(#glow-blue)" />
+    <rect width="800" height="600" fill="url(#glow-bronze)" />
+    <rect width="800" height="600" fill="url(#dot-grid)" />
+
+    <!-- Subtle architectural border frame -->
+    <rect x="28" y="28" width="744" height="544" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1" />
+
+    <!-- Abstract orbital rings inspired by the Sun Sutra mark -->
+    <g fill="none" transform="translate(650, 300)">
+      <circle r="215" stroke="url(#ring-stroke)" stroke-width="1.5" stroke-opacity="0.55" />
+      <circle r="172" stroke="#ffffff" stroke-width="1" stroke-opacity="0.07" stroke-dasharray="4 10" />
+      <circle r="126" stroke="url(#wave-secondary)" stroke-width="2" />
+      <!-- Flowing energy S-curve -->
+      <path d="M -210 22 C -140 -128, -28 -118, 22 -8 C 72 102, 168 106, 220 -26"
+            stroke="url(#wave-primary)" stroke-width="18" stroke-linecap="round" fill="none" opacity="0.22" />
+      <path d="M -210 22 C -140 -128, -28 -118, 22 -8 C 72 102, 168 106, 220 -26"
+            stroke="url(#wave-primary)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9" />
+      <path d="M -186 78 C -102 -64, 4 -52, 54 44 C 102 136, 178 134, 232 22"
+            stroke="url(#wave-secondary)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7" />
+      <!-- Luminous node accents -->
+      <circle cx="-112" cy="-58" r="5" fill="#84cc16" fill-opacity="0.85" />
+      <circle cx="22" cy="-8" r="6" fill="#38bdf8" fill-opacity="0.9" />
+      <circle cx="144" cy="70" r="4.5" fill="#c18c5d" fill-opacity="0.85" />
+    </g>
+
+    <!-- Bottom-left sweeping subtle ribbon -->
+    <path d="M -40 538 C 120 458, 265 568, 460 510 C 610 465, 705 510, 840 468"
+          fill="none" stroke="url(#wave-secondary)" stroke-width="2" opacity="0.45" />
+
+    <!-- Dark scrim behind left text column for crisp legibility -->
+    <rect x="0" y="0" width="480" height="600" fill="url(#bg-grad)" opacity="0.35" />
+
+    <!-- Top badge pill: LIVE WEBINAR -->
+    <g transform="translate(68, 72)">
+      <rect width="198" height="36" rx="18" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+      <circle cx="22" cy="18" r="5" fill="#10b981" />
+      <circle cx="22" cy="18" r="9" fill="#10b981" fill-opacity="0.22" />
+      <text x="40" y="23"
+            font-family="'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="12.5"
+            font-weight="700"
+            letter-spacing="2"
+            fill="#f8f9fa">LIVE WEBINAR</text>
+    </g>
+
+    <!-- Main visual typography -->
+    <g transform="translate(68, 210)">
+      <text x="0" y="0"
+            font-family="'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="15"
+            font-weight="600"
+            letter-spacing="3.6"
+            fill="#c18c5d">SUN SUTRA</text>
+
+      <!-- Hero Date: 07 JAN -->
+      <text x="0" y="102"
+            font-family="'Montserrat', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="104"
+            letter-spacing="-2">
+        <tspan font-weight="800" fill="#ffffff">07</tspan>
+        <tspan font-weight="300" fill="#e2e8f0" dx="14" letter-spacing="2">JAN</tspan>
+      </text>
+
+      <!-- Accent rule -->
+      <rect x="0" y="132" width="248" height="2" rx="1" fill="url(#accent-line)" />
+
+      <!-- Secondary subtitle: Tentative Date -->
+      <text x="0" y="170"
+            font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="22"
+            font-weight="500"
+            letter-spacing="0.4"
+            fill="#cbd5e1">Tentative Date</text>
+    </g>
+
+    <!-- Minimal footer line inside poster -->
+    <g transform="translate(68, 520)">
+      <line x1="0" y1="0" x2="40" y2="0" stroke="#c18c5d" stroke-width="2" />
+      <text x="54" y="4.5"
+            font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+            font-size="12.5"
+            font-weight="500"
+            letter-spacing="2"
+            fill="#94a3b8">ONLINE EVENT ANNOUNCEMENT</text>
+    </g>
+
+    <!-- Subtle decorative corner ticks -->
+    <g stroke="#c18c5d" stroke-opacity="0.55" stroke-width="1.5" fill="none">
+      <path d="M 730 52 L 748 52 L 748 70" />
+      <path d="M 52 530 L 52 548 L 70 548" />
+    </g>
+  </g>
+</svg>
