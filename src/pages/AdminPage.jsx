@@ -7,9 +7,10 @@ import { SectionLabel, SectionHeading, container, organicCardStyle } from '../co
 import { 
   LogOut, Inbox, Bell, Calendar, Mail, Phone, MapPin, Building, 
   Trash2, CheckCircle, Eye, EyeOff, User, Lock, Search, ShieldAlert, 
-  ShieldCheck, Shield, Plus, X, UserPlus, FileText 
+  ShieldCheck, Shield, Plus, X, UserPlus, FileText, Award 
 } from 'lucide-react'
 import navLogo from '../assets/shared/logo_rectangle.png'
+import InternCertificateGenerator from '../components/admin/InternCertificateGenerator'
 
 const SUPER_ADMIN_EMAIL = (import.meta.env.VITE_SUPER_ADMIN_EMAIL || 'superadmin@sunsutragroup.com').toLowerCase().trim()
 
@@ -20,7 +21,7 @@ const pageStyle = {
   fontFamily: 'var(--ff-body)',
   color: 'var(--foreground)',
   position: 'relative',
-  overflow: 'hidden',
+  overflowX: 'clip',
   paddingBottom: '4rem',
 }
 
@@ -1317,6 +1318,9 @@ function Dashboard({ user, isSuperAdmin }) {
         <button onClick={() => setActiveTab('media')} style={tabBtnStyle(activeTab === 'media')}>
           Uploaded Media / Bills
         </button>
+        <button onClick={() => setActiveTab('certificates')} style={tabBtnStyle(activeTab === 'certificates')}>
+          <Award size={17} /> Intern Certificates
+        </button>
         {isSuperAdmin && (
           <button onClick={() => setActiveTab('admins')} style={tabBtnStyle(activeTab === 'admins')}>
             <ShieldCheck size={18} color="var(--secondary)" /> Manage Admins
@@ -1556,6 +1560,13 @@ function Dashboard({ user, isSuperAdmin }) {
 
         {activeTab === 'users' && <UsersView showToast={showToast} showConfirm={showConfirm} />}
         {activeTab === 'media' && <MediaView showToast={showToast} showConfirm={showConfirm} />}
+        {activeTab === 'certificates' && (
+          <InternCertificateGenerator
+            showToast={showToast}
+            showConfirm={showConfirm}
+            currentUserEmail={user.email}
+          />
+        )}
         {activeTab === 'admins' && isSuperAdmin && <AdminsView currentUser={user} showToast={showToast} showConfirm={showConfirm} />}
       </div>
 
