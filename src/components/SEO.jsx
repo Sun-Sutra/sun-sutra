@@ -1,4 +1,3 @@
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const DEFAULT_KEYWORDS = [
@@ -15,6 +14,11 @@ const DEFAULT_KEYWORDS = [
   'Open access solar power',
   'Renewable energy for MSMEs',
   'Reduce industrial electricity costs',
+  'Sun Sutra Group',
+  'Aryan Dhangar',
+  'Aryan Dhangar CEO Sun Sutra',
+  'Rohit Bej',
+  'Rohit Bej CTO Sun Sutra',
 ].join(', ');
 
 export default function SEO({
@@ -27,63 +31,37 @@ export default function SEO({
   noindex = false,
 }) {
   const siteTitle = title ? `${title} | Sun Sutra` : 'Renewable Energy Solutions India | Sun Sutra';
-  const metaDescription = description || 'Sun Sutra is a leading renewable energy company in India offering clean energy solutions, industrial solar energy, group captive solar power, and open access solar for MSMEs.';
+  const metaDescription =
+    description ||
+    'Sun Sutra is a leading renewable energy company in India led by CEO Aryan Dhangar and CTO Rohit Bej, offering industrial solar energy, group captive solar power, and open access solar for MSMEs.';
   const metaKeywords = keywords || DEFAULT_KEYWORDS;
   const canonicalUrl = url ? `https://sunsutragroup.com${url}` : 'https://sunsutragroup.com/';
+  const isAboutPage = url === '/about';
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://sunsutragroup.com/#organization",
-    "name": "Sun Sutra",
-    "alternateName": ["Sun Sutra Group", "Sun Sutra Energy"],
-    "url": "https://sunsutragroup.com/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://sunsutragroup.com/logo.png"
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': isAboutPage ? 'AboutPage' : 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: siteTitle,
+    description: metaDescription,
+    isPartOf: {
+      '@id': 'https://sunsutragroup.com/#website',
     },
-    "image": "https://sunsutragroup.com/og-image.png",
-    "email": "aryan@sunsutragroup.com",
-    "telephone": "+91-9236157211",
-    "sameAs": [
-      "https://www.linkedin.com/company/sun-sutra/"
-    ],
-    "founder": {
-      "@type": "Person",
-      "name": "Aryan Dhangar",
-      "email": "aryan@sunsutragroup.com"
+    about: {
+      '@id': 'https://sunsutragroup.com/#organization',
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "India"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Mumbai",
-      "addressRegion": "Maharashtra",
-      "addressCountry": "IN"
-    },
-    "description": "Renewable energy company in India providing industrial solar energy, group captive solar power, open access renewable energy, and clean energy solutions for MSMEs and industries.",
-    "knowsAbout": [
-      "Renewable energy solutions India",
-      "Industrial solar energy",
-      "Group captive solar power",
-      "Open access renewable energy",
-      "Renewable energy for MSMEs",
-      "Clean energy solutions"
-    ]
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://sunsutragroup.com/#website",
-    "name": "Sun Sutra",
-    "alternateName": "Sun Sutra Group",
-    "url": "https://sunsutragroup.com/",
-    "publisher": {
-      "@id": "https://sunsutragroup.com/#organization"
-    }
+    ...(isAboutPage
+      ? {
+          mainEntity: {
+            '@id': 'https://sunsutragroup.com/#organization',
+          },
+          mentions: [
+            { '@id': 'https://sunsutragroup.com/#aryan-dhangar' },
+            { '@id': 'https://sunsutragroup.com/#rohit-bej' },
+          ],
+        }
+      : {}),
   };
 
   return (
@@ -93,6 +71,7 @@ export default function SEO({
       <meta name="title" content={siteTitle} />
       <meta name="description" content={metaDescription} />
       <meta name="keywords" content={metaKeywords} />
+      <meta name="author" content="Aryan Dhangar (CEO), Rohit Bej (CTO) - Sun Sutra" />
       <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
       <link rel="canonical" href={canonicalUrl} />
 
@@ -111,13 +90,12 @@ export default function SEO({
       <meta property="twitter:description" content={metaDescription} />
       <meta property="twitter:image" content={image} />
 
-      {/* Structured Data */}
-      <script type="application/ld+json">
-        {JSON.stringify(organizationSchema)}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify(websiteSchema)}
-      </script>
+      {/* Page-level Structured Data linking to canonical entities in index.html */}
+      {!noindex && (
+        <script type="application/ld+json">
+          {JSON.stringify(pageSchema)}
+        </script>
+      )}
     </Helmet>
   );
 }

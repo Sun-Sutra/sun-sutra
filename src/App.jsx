@@ -83,12 +83,12 @@ function PageSEO() {
         return {
           title: 'Renewable Energy Solutions India',
           description:
-            'Sun Sutra is a leading renewable energy company in India offering clean energy solutions, industrial solar energy, group captive solar power, and open access solar for MSMEs.',
+            'Sun Sutra is a leading renewable energy company in India led by CEO Aryan Dhangar and CTO Rohit Bej, offering industrial solar energy, group captive solar power, and open access solar for MSMEs.',
           keywords:
-            'Renewable energy solutions India, Renewable energy company, clean energy solutions, Renewable energy solutions, Renewable power solutions India, Industrial solar energy, Solar power for industries, Group captive solar power, Group captive renewable energy, Open access renewable energy, Open access solar power, Renewable energy for MSMEs, Reduce industrial electricity costs',
+            'Renewable energy solutions India, Renewable energy company, clean energy solutions, Renewable energy solutions, Renewable power solutions India, Industrial solar energy, Solar power for industries, Group captive solar power, Group captive renewable energy, Open access renewable energy, Open access solar power, Renewable energy for MSMEs, Reduce industrial electricity costs, Sun Sutra Group, Aryan Dhangar, Aryan Dhangar CEO Sun Sutra, Rohit Bej, Rohit Bej CTO Sun Sutra',
           url: '/',
         };
-      case '/about': return { title: 'About Us', description: 'Sun Sutra is a renewable energy company in India delivering clean energy solutions, group captive solar power, and open access renewable energy for industries and MSMEs.', url: '/about' };
+      case '/about': return { title: 'About Us', description: 'Learn about Sun Sutra (Sun Sutra Group), led by Founder & CEO Aryan Dhangar and CTO Rohit Bej, delivering industrial solar energy, group captive solar power, and open access renewable energy in India.', keywords: 'About Sun Sutra, Sun Sutra leadership, Aryan Dhangar CEO Sun Sutra, Rohit Bej CTO Sun Sutra, Aryan Dhangar Founder, Rohit Bej, Sun Sutra Group, group captive solar power, open access renewable energy', url: '/about' };
       case '/solutions': return { title: 'Renewable & Industrial Solar Solutions', description: 'Explore industrial solar energy, group captive solar power, and open access solar power solutions designed to reduce industrial electricity costs in India.', url: '/solutions' };
       case '/contact': return { title: 'Contact Us', description: 'Partner with Sun Sutra for renewable energy solutions in India, industrial solar power, and custom open access procurement to reduce electricity costs.', url: '/contact' };
       case '/event-registration': return { title: 'Event Registration', description: 'Register for Sun Sutra’s upcoming live webinar on reducing electricity costs, solar and wind PPAs, rooftop solar, and renewable energy procurement options.', url: '/event-registration' };
