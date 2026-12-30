@@ -27,6 +27,7 @@ const RefundPolicy = lazy(() => import('./pages/RefundPolicy'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const SignUpPage = lazy(() => import('./pages/SignUpPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
+const EventRegistrationPage = lazy(() => import('./pages/EventRegistrationPage'))
 
 // ── Loading Fallback ──
 function PageLoader() {
@@ -51,10 +52,18 @@ function PageLoader() {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1)
+      const target = document.getElementById(id)
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 
@@ -82,6 +91,7 @@ function PageSEO() {
       case '/about': return { title: 'About Us', description: 'Sun Sutra is a renewable energy company in India delivering clean energy solutions, group captive solar power, and open access renewable energy for industries and MSMEs.', url: '/about' };
       case '/solutions': return { title: 'Renewable & Industrial Solar Solutions', description: 'Explore industrial solar energy, group captive solar power, and open access solar power solutions designed to reduce industrial electricity costs in India.', url: '/solutions' };
       case '/contact': return { title: 'Contact Us', description: 'Partner with Sun Sutra for renewable energy solutions in India, industrial solar power, and custom open access procurement to reduce electricity costs.', url: '/contact' };
+      case '/event-registration': return { title: 'Event Registration', description: 'Register for Sun Sutra’s upcoming live webinar on reducing electricity costs, solar and wind PPAs, rooftop solar, and renewable energy procurement options.', url: '/event-registration' };
       case '/analysis': return { title: 'Solar Cost Analysis', description: 'Detailed solar savings analysis and instant electricity cost reduction estimator for industries and MSMEs.', url: '/analysis' };
       case '/admin': return { title: 'Admin Dashboard', description: 'Sun Sutra Administration', url: '/admin', noindex: true };
       case '/login': return { title: 'Login', description: 'Login to your Sun Sutra account.', url: '/login', noindex: true };
@@ -129,7 +139,7 @@ function Layout({ children }) {
       ) : (
         <div className={`main-app-card ${scrolled ? 'expanded' : ''}`}>
           <Nav />
-          <main style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
+          <main style={{ flex: '1', display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
             <div key={pathname} className="page-transition-wrapper" style={{ flex: '1', display: 'flex', flexDirection: 'column' }}>
               {children}
             </div>
@@ -158,6 +168,8 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/solutions" element={<SolutionPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/event-registration" element={<EventRegistrationPage />} />
+              <Route path="/events/register" element={<Navigate to="/event-registration" replace />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/analysis" element={<AnalysisPage />} />
               <Route path="/login" element={<LoginPage />} />

@@ -1,10 +1,16 @@
-import { Calendar, Clock, ExternalLink } from 'lucide-react'
-import { UPCOMING_EVENT, isRegistrationUrlConfigured } from '../config/events'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Calendar, Clock, ExternalLink } from 'lucide-react'
+import {
+  UPCOMING_EVENT,
+  isInternalRegistrationPath,
+  isRegistrationUrlConfigured,
+} from '../config/events'
 import { SectionHeading, SectionLabel, container, sectionPad } from './utils'
 
 export default function OngoingEvents() {
   const isRegistrationOpen = isRegistrationUrlConfigured(UPCOMING_EVENT.registrationUrl)
   const registrationUrl = isRegistrationOpen ? UPCOMING_EVENT.registrationUrl.trim() : ''
+  const isInternalRoute = isInternalRegistrationPath(registrationUrl)
 
   return (
     <section
@@ -38,8 +44,8 @@ export default function OngoingEvents() {
             <img
               src={UPCOMING_EVENT.posterSrc}
               alt={UPCOMING_EVENT.posterAlt}
-              width={800}
-              height={600}
+              width={1920}
+              height={1080}
               loading="eager"
               decoding="async"
               className="ongoing-event-poster-img"
@@ -66,16 +72,23 @@ export default function OngoingEvents() {
 
             <div className="ongoing-event-actions">
               {isRegistrationOpen ? (
-                <a
-                  href={registrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ongoing-event-cta"
-                >
-                  <span>Register Now</span>
-                  <ExternalLink size={16} strokeWidth={2.2} aria-hidden="true" />
-                  <span className="ongoing-sr-only"> (opens in a new tab)</span>
-                </a>
+                isInternalRoute ? (
+                  <Link to={registrationUrl} className="ongoing-event-cta">
+                    <span>Register Now</span>
+                    <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a
+                    href={registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ongoing-event-cta"
+                  >
+                    <span>Register Now</span>
+                    <ExternalLink size={16} strokeWidth={2.2} aria-hidden="true" />
+                    <span className="ongoing-sr-only"> (opens in a new tab)</span>
+                  </a>
+                )
               ) : (
                 <div
                   role="status"
@@ -110,24 +123,22 @@ export default function OngoingEvents() {
           border-radius: 36px;
           padding: clamp(1.25rem, 2.6vw, 2.25rem);
           box-shadow: var(--shadow-card);
-          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                      border-color 0.35s ease;
+          transition: box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 0.25s ease;
         }
 
         .ongoing-event-card:hover {
-          transform: translateY(-2px);
           box-shadow: var(--shadow-float);
-          border-color: rgba(28, 29, 32, 0.16);
+          border-color: rgba(28, 29, 32, 0.2);
         }
 
         .ongoing-event-poster-frame {
           position: relative;
           width: 100%;
-          aspect-ratio: 4 / 3;
+          aspect-ratio: 16 / 9;
           border-radius: 24px;
           overflow: hidden;
-          background: #141619;
+          background: var(--background);
           border: 1px solid rgba(28, 29, 32, 0.08);
           display: flex;
           align-items: center;
@@ -137,7 +148,7 @@ export default function OngoingEvents() {
         .ongoing-event-poster-img {
           width: 100%;
           height: 100%;
-          object-fit: contain;
+          object-fit: cover;
           display: block;
           transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -244,17 +255,26 @@ export default function OngoingEvents() {
           text-transform: uppercase;
           text-decoration: none;
           box-shadow: var(--shadow-soft);
-          transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+          transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+                      box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                      background-color 0.2s ease;
+        }
+
+        .ongoing-event-cta svg {
+          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .ongoing-event-cta:hover {
-          transform: translateY(-2px);
+          background: #2b2d32;
           box-shadow: var(--shadow-deep);
-          opacity: 0.94;
+        }
+
+        .ongoing-event-cta:hover svg {
+          transform: translateX(3px);
         }
 
         .ongoing-event-cta:active {
-          transform: translateY(0);
+          transform: scale(0.985);
         }
 
         .ongoing-event-pending {
@@ -331,14 +351,18 @@ export default function OngoingEvents() {
 
         @media (prefers-reduced-motion: reduce) {
           .ongoing-event-card,
-          .ongoing-event-poster-img,
           .ongoing-event-cta {
+            transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+          }
+
+          .ongoing-event-poster-img,
+          .ongoing-event-cta svg {
             transition: none;
           }
 
-          .ongoing-event-card:hover,
           .ongoing-event-card:hover .ongoing-event-poster-img,
-          .ongoing-event-cta:hover {
+          .ongoing-event-cta:hover svg,
+          .ongoing-event-cta:active {
             transform: none;
           }
 

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import navLogo from '../assets/shared/logo_rectangle.png'
 import InternCertificateGenerator from '../components/admin/InternCertificateGenerator'
+import EventRegistrationsView from '../components/admin/EventRegistrationsView'
 
 const SUPER_ADMIN_EMAIL = (import.meta.env.VITE_SUPER_ADMIN_EMAIL || 'superadmin@sunsutragroup.com').toLowerCase().trim()
 
@@ -1312,6 +1313,9 @@ function Dashboard({ user, isSuperAdmin }) {
         <button onClick={() => setActiveTab('messages')} style={tabBtnStyle(activeTab === 'messages')}>
           Contact Messages
         </button>
+        <button onClick={() => setActiveTab('events')} style={tabBtnStyle(activeTab === 'events')}>
+          <Calendar size={17} /> Event Registrations
+        </button>
         <button onClick={() => setActiveTab('users')} style={tabBtnStyle(activeTab === 'users')}>
           User Accounts
         </button>
@@ -1558,6 +1562,9 @@ function Dashboard({ user, isSuperAdmin }) {
           </>
         )}
 
+        {activeTab === 'events' && (
+          <EventRegistrationsView showToast={showToast} showConfirm={showConfirm} />
+        )}
         {activeTab === 'users' && <UsersView showToast={showToast} showConfirm={showConfirm} />}
         {activeTab === 'media' && <MediaView showToast={showToast} showConfirm={showConfirm} />}
         {activeTab === 'certificates' && (
